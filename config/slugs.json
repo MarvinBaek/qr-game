@@ -1,0 +1,137 @@
+{
+  "pepper": "6d93d5c6c6cc65e09f728d2728dca693",
+  "sackSalt": "c18929091df5a26e",
+  "pinSalt": "d18cfcdae70e748c",
+  "start": "1y0eqd93bsqjzs",
+  "c4answer": "9pmhzicv8sgyco",
+  "c4clues": [
+    {
+      "id": "reuben",
+      "slug": "sc9crf2otqmlpu",
+      "admin": "4-1"
+    },
+    {
+      "id": "simeon",
+      "slug": "hleqo4z3o5wt8c",
+      "admin": "4-2"
+    },
+    {
+      "id": "levi",
+      "slug": "mkcabjsuuebqlo",
+      "admin": "4-3"
+    },
+    {
+      "id": "judah",
+      "slug": "l3hxlu6c7n00cc",
+      "admin": "4-4"
+    },
+    {
+      "id": "issachar",
+      "slug": "3dw51xrj9y55g1",
+      "admin": "4-5"
+    },
+    {
+      "id": "naphtali",
+      "slug": "grlxcttm02qtro",
+      "admin": "4-6"
+    }
+  ],
+  "c5": [
+    {
+      "role": "fake",
+      "fakeIndex": 10,
+      "slug": "s2y4ar67h7afnl",
+      "admin": "5-01"
+    },
+    {
+      "role": "real",
+      "fragmentIndex": 2,
+      "slug": "65h5q7p4xpih3x",
+      "admin": "5-02"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 7,
+      "slug": "6iyb04bmxyjqzp",
+      "admin": "5-03"
+    },
+    {
+      "role": "real",
+      "fragmentIndex": 3,
+      "slug": "zfty2jjztpn6hc",
+      "admin": "5-04"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 2,
+      "slug": "wljlcqcfln991m",
+      "admin": "5-05"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 9,
+      "slug": "xdadytohbbr9t0",
+      "admin": "5-06"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 5,
+      "slug": "q17cipjqtipkvq",
+      "admin": "5-07"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 0,
+      "slug": "q885socf59wapq",
+      "admin": "5-08"
+    },
+    {
+      "role": "real",
+      "fragmentIndex": 1,
+      "slug": "90y0pmafdqgrna",
+      "admin": "5-09"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 3,
+      "slug": "e97lpeahct3ic2",
+      "admin": "5-10"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 11,
+      "slug": "425d04sts0oas8",
+      "admin": "5-11"
+    },
+    {
+      "role": "real",
+      "fragmentIndex": 0,
+      "slug": "cf9bmuq52lx893",
+      "admin": "5-12"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 1,
+      "slug": "x6fjggek37xgok",
+      "admin": "5-13"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 4,
+      "slug": "eau9w84elyjb90",
+      "admin": "5-14"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 6,
+      "slug": "mc9pvp9wnnqi2c",
+      "admin": "5-15"
+    },
+    {
+      "role": "fake",
+      "fakeIndex": 8,
+      "slug": "5f21jl60oi6kiz",
+      "admin": "5-16"
+    }
+  ]
+}

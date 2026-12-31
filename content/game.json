@@ -1,0 +1,71 @@
+{
+  "baseUrl": "https://marvinbaek.github.io/qr-game/",
+  "staffPin": "271045",
+  "event": {
+    "title": "JESUS BLOOD, HAPPY LIFE!",
+    "subtitle": "예수님의 보혈로, 행복한 인생!",
+    "festival": "2027 글로벌 청소년·청년 구속사 페스티벌",
+    "session": "둘째 날 · 중고등부",
+    "story": "꿈꾸는 요셉"
+  },
+  "ui": {
+    "pickGroupTitle": "우리 조 번호를 골라 주세요",
+    "pickGroupHint": "한 번만 고르면 이 휴대폰에 저장됩니다.",
+    "groupLabel": "조",
+    "homeScanHint": "구역에 붙은 QR 코드를 찍어 주세요.",
+    "unknownQr": "이 QR은 이 게임에 없는 코드예요.",
+    "resetTitle": "진행자 초기화",
+    "resetHint": "진행자 PIN을 입력하면 이 휴대폰의 조 번호와 진행이 지워집니다.",
+    "resetPinPlaceholder": "PIN",
+    "resetConfirm": "초기화",
+    "resetCancel": "취소",
+    "resetWrong": "PIN이 맞지 않습니다.",
+    "resetDone": "초기화했습니다. 조 번호를 다시 골라 주세요."
+  },
+  "course4": {
+    "courseLabel": "코스 4",
+    "title": "자루 찾기",
+    "intro": "형제들의 단서를 모아 은잔이 든 자루를 찾으세요.",
+    "progressLabel": "찾은 단서",
+    "answerTitle": "은잔은 몇 번 자루에 있을까요?",
+    "answerHint": "자루 번호를 입력하세요. (1~8)",
+    "answerPlaceholder": "번호",
+    "answerSubmit": "확인",
+    "success": "정답! 이제 줄 세우기로 가세요",
+    "fail": "다시 생각해 보세요",
+    "alreadySolved": "이미 정답을 맞혔어요. 이제 줄 세우기로 가세요",
+    "sackMin": 1,
+    "sackMax": 8,
+    "answer": "6",
+    "clues": [
+      { "id": "reuben", "name": "르우벤", "line": "1번에 없어" },
+      { "id": "simeon", "name": "시므온", "line": "짝수" },
+      { "id": "levi", "name": "레위", "line": "4보다 커" },
+      { "id": "judah", "name": "유다", "line": "8번에 없어" },
+      { "id": "issachar", "name": "잇사갈", "line": "3을 곱하면 10보다 크고 20보다 작아" },
+      { "id": "naphtali", "name": "납달리", "line": "2번" }
+    ]
+  },
+  "course5": {
+    "courseLabel": "코스 5",
+    "title": "진짜를 찾아라",
+    "intro": "진짜 QR을 찾아 암호 조각을 모으세요.",
+    "fake": "가짜예요! 다른 곳을 찾아보세요",
+    "realTitle": "진짜를 찾았어요!",
+    "fragmentLabel": "이번 조각",
+    "progressLabel": "모은 조각",
+    "alreadyHave": "이미 모은 조각이에요.",
+    "completeTitle": "암호를 완성했어요!",
+    "completeHint": "아래 암호를 진행자에게 보여 주세요.",
+    "fullCode": "에베소서 1장 7절",
+    "fragments": ["에베소서", "1", "장", "7절"],
+    "fakeCount": 12
+  },
+  "staffNotes": {
+    "course4Lie": "납달리의 단서 '2번'은 거짓입니다. 화면에는 표시하지 않습니다.",
+    "course4Solve": "잇사갈 → 4·5·6, 시므온(짝수)·레위(4보다 큼) → 6번 자루. 정답 6.",
+    "course4Next": "정답 화면에는 금고 비밀번호를 넣지 않습니다. 줄 세우기(나→바→라→마→가→다, 뒷면 3 7 4 1 2 6) 후 37+41+26=104.",
+    "course5Place": "코스 5 QR 16장은 겉모습이 같고, 아주 작은 관리 코드로만 구분합니다. 진짜 4장·가짜 12장.",
+    "resetHow": "플레이 화면 맨 아래 작은 표시를 다섯 번 누르면 초기화 창이 열립니다."
+  }
+}

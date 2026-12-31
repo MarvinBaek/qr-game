@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>진행자 정답지 · 구속사 페스티벌</title>
+  <link rel="stylesheet" href="css/staff.css">
+</head>
+<body>
+  <div class="wrap">
+    <div class="gate" id="gate">
+      <h1>진행자 확인</h1>
+      <p>진행자 PIN을 입력하세요. 이 페이지는 학생에게 보여 주지 마세요.</p>
+      <form id="gate-form">
+        <input id="staff-pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN">
+        <button type="submit">열기</button>
+      </form>
+      <p class="note" id="gate-err" hidden>PIN이 맞지 않습니다.</p>
+    </div>
+
+    <div id="main" hidden>
+      <h1>진행자 정답 · 배치표</h1>
+      <p>인쇄한 QR의 작은 관리 코드와 아래 표를 맞춰 붙이세요. 학생 화면에는 이 페이지로 가는 링크가 없습니다.</p>
+
+      <div class="panel">
+        <p>초기화 PIN</p>
+        <p class="pin" id="pin-value"></p>
+        <p>플레이 화면 맨 아래 <strong>창고</strong>를 다섯 번 누르면 초기화 창이 열립니다.</p>
+        <p>코스 4 정답 · <strong id="answer-value"></strong></p>
+        <p>코스 5 조각 · <strong id="frag-value"></strong></p>
+        <p>코스 5 완성 암호 · <strong id="code-value"></strong></p>
+        <p class="small">기본 주소 · <span id="base-value"></span></p>
+      </div>
+
+      <h2>운영 메모</h2>
+      <div id="notes"></div>
+
+      <h2>QR 목록</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>관리 코드</th>
+            <th>코스</th>
+            <th>내용</th>
+            <th>배치</th>
+            <th>정답·단서</th>
+            <th>주소</th>
+          </tr>
+        </thead>
+        <tbody id="qr-body"></tbody>
+      </table>
+    </div>
+  </div>
+  <script src="js/staff-data.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
