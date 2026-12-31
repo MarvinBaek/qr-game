@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>QR 인쇄 · 구속사 페스티벌</title>
+  <link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+  <div class="toolbar">
+    <h1>QR 인쇄 시트</h1>
+    <p>코스 번호와 아주 작은 관리 코드만 보입니다. 코스 5의 진짜·가짜 QR은 관리 코드 말고는 같아 보여야 합니다. 기본 주소는 GitHub Pages 경로입니다.</p>
+    <div class="toolbar-row">
+      <label for="base-url">기본 주소</label>
+      <input id="base-url" type="url" spellcheck="false">
+      <label for="layout">배치</label>
+      <select id="layout">
+        <option value="full">한 장에 QR 하나</option>
+        <option value="half">한 장에 QR 둘</option>
+      </select>
+      <button type="button" id="btn-render">다시 그리기</button>
+      <button type="button" id="btn-print">인쇄</button>
+    </div>
+    <p>QR <strong id="qr-count">0</strong>개 · 시작 1 + 코스 4의 7 + 코스 5의 16</p>
+  </div>
+  <div id="sheets"></div>
+  <script src="js/qrcode.js"></script>
+  <script src="js/print-data.js"></script>
+  <script src="js/print.js"></script>
+</body>
+</html>
