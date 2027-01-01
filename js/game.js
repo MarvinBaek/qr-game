@@ -207,33 +207,27 @@
       .replace(/"/g, "&quot;");
   }
 
-  function topHtml(group, title) {
-    var groupText = group
-      ? '<p class="group">' + escapeHtml(group) + escapeHtml(cfg.ui.groupLabel) + "</p>"
-      : "";
+  function iconRestart() {
+    return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
+  }
+
+  function topHtml(group, place, backHref) {
+    var left = backHref
+      ? '<a class="place" href="' + backHref + '">지도</a>'
+      : '<span class="place">' + escapeHtml(place || "보물 지도") + "</span>";
+    if (backHref) left = '<a class="place" href="' + backHref + '">' + escapeHtml(place || "지도") + "</a>";
+    var groupText = group ? '<p class="group">' + escapeHtml(group) + "조</p>" : "";
     return (
-      '<header class="top">' +
-        "<h1>" + escapeHtml(title || cfg.event.title) + "</h1>" +
-        '<div class="top-actions">' +
-          groupText +
-          '<button type="button" class="restart" id="restart-btn">' +
-            escapeHtml(cfg.ui.restart) +
-          "</button>" +
+      '<header class="top">' + left +
+        '<div style="display:flex;align-items:center;gap:8px">' + groupText +
+          '<button type="button" class="icon-btn" id="restart-btn" aria-label="처음으로">' + iconRestart() + "</button>" +
         "</div>" +
       "</header>"
     );
   }
 
   function footerHtml() {
-    return (
-      '<div class="footer">' +
-        '<button type="button" id="staff-tap" aria-label="창고">창고</button>' +
-      "</div>"
-    );
-  }
-
-  function homeLinkHtml() {
-    return '<a class="btn secondary" href="./">' + escapeHtml(cfg.ui.homeLink) + "</a>";
+    return '<div class="footer"><button type="button" id="staff-tap" aria-label="창고">창고</button></div>';
   }
 
   function render(html) {
@@ -255,31 +249,73 @@
 
   function bindRestart() {
     var btn = $("restart-btn");
-    if (!btn) return;
-    btn.addEventListener("click", openStartOver);
+    if (btn) btn.addEventListener("click", openStartOver);
   }
 
-  function slotsHtml(total, got) {
-    var html = '<div class="slots" aria-hidden="true">';
-    for (var i = 0; i < total; i++) {
-      html += '<div class="slot' + (i < got ? " got" : "") + '"></div>';
+  function scrollArt() {
+    return '<svg viewBox="0 0 240 86" width="200" height="72" aria-hidden="true"><ellipse cx="36" cy="43" rx="16" ry="28" fill="#e2c48a" stroke="#8a6408" stroke-width="3"/><ellipse cx="204" cy="43" rx="16" ry="28" fill="#e2c48a" stroke="#8a6408" stroke-width="3"/><rect x="36" y="16" width="168" height="54" rx="4" fill="#fff6df" stroke="#8a6408" stroke-width="3"/><path d="M62 36h116M62 50h78" stroke="#b85c38" stroke-width="3" stroke-linecap="round"/></svg>';
+  }
+
+  function mapArt() {
+    return (
+      '<svg class="map-art" viewBox="0 0 390 560" aria-hidden="true">' +
+        '<rect width="390" height="560" fill="#f4e4b8"/>' +
+        '<circle cx="58" cy="54" r="22" fill="#f0c75a"/>' +
+        '<path d="M0 390c80-36 130-8 190 10 64 18 118-20 200-8v168H0z" fill="#dcc48a"/>' +
+        '<path d="M286 18c-28 70-6 118-30 176-22 54 8 96-10 168-12 48 16 92 4 150" fill="none" stroke="#1b4f72" stroke-width="26" stroke-linecap="round"/>' +
+        '<path d="M292 40c-16 54 2 96-16 142" fill="none" stroke="#7fb0cc" stroke-width="8" stroke-linecap="round"/>' +
+        '<path d="M46 455 L108 332 L170 455 Z" fill="#c9a45c"/>' +
+        '<path d="M108 332 L132 382 L84 382 Z" fill="#a7843e"/>' +
+        '<path d="M148 468 L196 368 L244 468 Z" fill="#d0ae66"/>' +
+        '<path d="M196 368 L216 410 L176 410 Z" fill="#b8924c"/>' +
+        '<ellipse cx="78" cy="500" rx="16" ry="20" fill="#c8962e"/>' +
+        '<ellipse cx="104" cy="504" rx="14" ry="18" fill="#b8860b"/>' +
+        '<path d="M36 168 C92 198, 138 128, 196 176 S286 250, 338 198" fill="none" stroke="#b85c38" stroke-width="3.5" stroke-dasharray="1 11" stroke-linecap="round"/>' +
+        '<circle cx="332" cy="86" r="26" fill="#fff6df" stroke="#1b4f72" stroke-width="2"/>' +
+        '<path d="M332 64v44M310 86h44" stroke="#1b4f72" stroke-width="2"/>' +
+        '<path d="M332 62l5 18-5 5-5-5z" fill="#b85c38"/>' +
+        '<text x="332" y="122" text-anchor="middle" font-size="11" fill="#1b4f72">N</text>' +
+      "</svg>"
+    );
+  }
+
+  function chestArt(open) {
+    if (open) {
+      return '<svg viewBox="0 0 180 140" aria-hidden="true"><ellipse cx="90" cy="128" rx="62" ry="8" fill="#d7bc82"/><path d="M30 70h120v50H30z" fill="#8a4e22"/><path d="M30 70h120v12H30z" fill="#e0b84a"/><path d="M38 28c0-8 104-8 104 0v28H38z" fill="#a8642c"/><path d="M38 56h104" stroke="#e0b84a" stroke-width="6"/><circle cx="90" cy="96" r="7" fill="#f6dc8a"/><path d="M62 78h56" stroke="#f3d27a" stroke-width="3"/></svg>';
     }
-    html += "</div>";
-    return html;
+    return '<svg viewBox="0 0 180 140" aria-hidden="true"><ellipse cx="90" cy="128" rx="62" ry="8" fill="#d7bc82"/><path d="M30 62h120v58H30z" fill="#8a4e22"/><path d="M26 46h128v22H26z" fill="#a8642c"/><path d="M26 64h128" stroke="#e0b84a" stroke-width="6"/><rect x="78" y="78" width="24" height="20" rx="4" fill="#f0c75a"/><path d="M90 66c8 0 12 6 12 12h-24c0-6 4-12 12-12z" fill="none" stroke="#f0c75a" stroke-width="4"/></svg>';
+  }
+
+  function c4Missing() {
+    var found = getClues();
+    return (cfg.c4Menu || []).filter(function (item) { return found.indexOf(item.id) === -1; });
+  }
+
+  function c4Ready() {
+    return (cfg.c4Menu || []).length === cfg.clueCount && c4Missing().length === 0;
+  }
+
+  function c5Missing() {
+    var opened = getOpened();
+    return (cfg.c5Menu || []).filter(function (item) { return opened.indexOf(item.slug) === -1; });
+  }
+
+  function c5Ready() {
+    return (cfg.c5Menu || []).length === cfg.c5Count && c5Missing().length === 0;
   }
 
   function renderPickGroup(pendingSlug) {
-    var buttons = "";
+    var pins = "";
     for (var i = 1; i <= 12; i++) {
-      buttons += '<button type="button" data-group="' + i + '">' + i + "</button>";
+      pins += '<button type="button" class="pin" data-group="' + i + '"><span class="medal">' + i + "</span><span>" + i + "조</span></button>";
     }
     render(
-      topHtml(null, cfg.event.festival) +
-      '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.ui.pickGroupTitle) + "</h2>" +
-        '<p class="hint">' + escapeHtml(cfg.ui.pickGroupHint) + "</p>" +
-        '<div class="group-grid">' + buttons + "</div>" +
-      "</section>"
+      topHtml(null, "보물 지도") +
+      '<section class="scroll">' + scrollArt() +
+        '<h2 class="display">요셉의 보물 지도</h2>' +
+        '<p class="hint">우리 조 번호를 골라 주세요</p>' +
+      "</section>" +
+      '<div class="pins">' + pins + "</div>"
     );
     app.querySelectorAll("[data-group]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -290,350 +326,160 @@
   }
 
   function renderHome(group) {
+    var c4 = getClues().length;
+    var c5 = (cfg.c5Menu || []).filter(function (item) { return getOpened().indexOf(item.slug) !== -1; }).length;
     render(
-      topHtml(group, cfg.event.title) +
-      '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.ui.homeChoose) + "</h2>" +
-        '<p class="hint">' + escapeHtml(cfg.ui.homeScanHint) + "</p>" +
-        '<div class="stack">' +
-          '<a class="choice c4" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
-            "<strong>" + escapeHtml(cfg.ui.course4Entry) + "</strong>" +
-            "<span>" + escapeHtml(cfg.course4.intro) + "</span>" +
-          "</a>" +
-          '<a class="choice c5" href="' + escapeHtml(cfg.ui.course5Path) + '">' +
-            "<strong>" + escapeHtml(cfg.ui.course5Entry) + "</strong>" +
-            "<span>" + escapeHtml(cfg.course5.intro) + "</span>" +
-          "</a>" +
-        "</div>" +
+      topHtml(group, "보물 지도") +
+      '<section class="map-stage">' + mapArt() +
+        '<a class="landmark c5" href="course5.html"><strong>고센 땅</strong><span>진짜를 찾아라</span><i class="stamp">' + c5 + "/12</i></a>" +
+        '<a class="landmark c4" href="course4.html"><strong>곡식 창고</strong><span>베냐민의 자루</span><i class="stamp">' + c4 + "/4</i></a>" +
       "</section>"
     );
   }
 
   function renderUnknown(group) {
     render(
-      topHtml(group, cfg.event.title) +
-      '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.ui.unknownQr) + "</h2>" +
-        homeLinkHtml() +
-      "</section>"
-    );
-  }
-
-  function c4ClueButtons(selectedSlug) {
-    var opened = getOpened();
-    return (cfg.c4Menu || []).map(function (item) {
-      var seen = opened.indexOf(item.slug) !== -1;
-      var on = selectedSlug && item.slug === selectedSlug;
-      return (
-        '<button type="button" class="' + (on ? "on " : "") + (seen ? "seen" : "") +
-          '" data-c4="' + escapeHtml(item.slug) + '">' +
-          escapeHtml(cfg.ui.pickClue) + " " + item.n +
-        "</button>"
-      );
-    }).join("");
-  }
-
-  function bindC4Buttons() {
-    app.querySelectorAll("[data-c4]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.location.href = cfg.ui.course4Path + "?q=" + encodeURIComponent(btn.getAttribute("data-c4"));
-      });
-    });
-  }
-
-  function clueNumber(slug, spot) {
-    var menu = cfg.c4Menu || [];
-    for (var i = 0; i < menu.length; i++) {
-      if (menu[i].slug === slug) return menu[i].n;
-    }
-    var match = String((spot && spot.n) || "").match(/(\d+)/);
-    return match ? match[1] : "";
-  }
-
-  function c4Missing() {
-    var found = getClues();
-    return (cfg.c4Menu || []).filter(function (item) {
-      return found.indexOf(item.id) === -1;
-    });
-  }
-
-  function c4Ready() {
-    return c4Missing().length === 0 && (cfg.c4Menu || []).length === cfg.clueCount;
-  }
-
-  function c4ChipsHtml() {
-    var found = getClues();
-    return '<div class="chips">' + (cfg.c4Menu || []).map(function (item) {
-      var got = found.indexOf(item.id) !== -1;
-      return '<div class="chip' + (got ? " got" : "") + '">' + item.n + "</div>";
-    }).join("") + "</div>";
-  }
-
-  function c4LockHtml() {
-    var missing = c4Missing();
-    var found = cfg.clueCount - missing.length;
-    var names = missing.map(function (item) { return item.n; }).join(", ");
-    return (
-      '<p class="lock">단서 ' + found + " / " + cfg.clueCount + " — " +
-        escapeHtml(cfg.ui.c4Lock) +
-        (names ? "<br>" + escapeHtml(cfg.ui.c4Missing) + " " + escapeHtml(names) : "") +
-      "</p>"
+      topHtml(group, "보물 지도") +
+      '<section class="card"><p class="hero">이 표식은 지도에 없어요</p><a class="btn" href="./">지도로</a></section>'
     );
   }
 
   function renderC4Home(group) {
-    var clues = getClues();
+    var opened = getOpened();
+    var slots = (cfg.c4Menu || []).map(function (item) {
+      var open = opened.indexOf(item.slug) !== -1;
+      return '<button type="button" class="slot' + (open ? " open" : "") + '" data-go="course4.html?q=' + item.slug + '">' +
+        (open ? "단서 " + item.n : "봉인 " + item.n) + "</button>";
+    }).join("");
+    var ready = c4Ready();
     render(
-      topHtml(group, cfg.course4.courseLabel) +
-      '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.course4.title) + "</h2>" +
-        '<p class="hint">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
-        '<p class="label">' + escapeHtml(cfg.course4.progressLabel) + " " +
-          clues.length + " / " + cfg.clueCount + "</p>" +
-        c4ChipsHtml() +
-        '<div class="clue-grid">' + c4ClueButtons(null) + "</div>" +
-        '<a class="btn" href="' + escapeHtml(cfg.ui.course4Path) + "?q=" +
-          encodeURIComponent(cfg.c4Answer) + '">정답 입력</a>' +
-      "</section>"
+      topHtml(group, "지도", "./") +
+      '<section class="mission"><p class="label">코스 4 · 곡식 창고</p><p class="hero" style="font-size:22px">단서 네 장을 모아 베냐민의 자루를 찾으세요.</p></section>' +
+      '<div class="slot-grid c4">' + slots + "</div>" +
+      '<p class="note">지금은 번호로 열고, 나중에 QR로 대체됩니다.</p>' +
+      '<a class="vault' + (ready ? "" : " locked") + '" href="course4.html?q=' + encodeURIComponent(cfg.c4Answer) + '">' +
+        (ready ? "자루 금고 열기" : "잠긴 금고 · 단서 " + getClues().length + "/4") +
+      "</a>"
     );
-    bindC4Buttons();
+    bindGo();
   }
 
-  function renderC4Clue(group, spot, slug) {
+  function renderC5Home(group) {
+    var opened = getOpened();
+    var slots = (cfg.c5Menu || []).map(function (item) {
+      var open = opened.indexOf(item.slug) !== -1;
+      return '<button type="button" class="slot' + (open ? " open" : "") + '" data-go="course5.html?q=' + item.slug + '">' + item.n + "</button>";
+    }).join("");
+    var found = cfg.c5Count - c5Missing().length;
+    var ready = c5Ready();
+    render(
+      topHtml(group, "지도", "./") +
+      '<section class="mission"><p class="label">코스 5 · 고센 땅</p><p class="hero" style="font-size:22px">번호 열두 개를 열어 진짜 글자를 고르세요.</p></section>' +
+      '<div class="slot-grid c5">' + slots + "</div>" +
+      '<p class="note">지금은 번호로 열고, 나중에 QR로 대체됩니다.</p>' +
+      '<a class="vault' + (ready ? "" : " locked") + '" href="course5.html?q=' + encodeURIComponent(cfg.c5Answer || "") + '">' +
+        (ready ? "암호 상자 열기" : "잠긴 상자 · " + found + "/12") +
+      "</a>"
+    );
+    bindGo();
+  }
+
+  function bindGo() {
+    app.querySelectorAll("[data-go]").forEach(function (btn) {
+      btn.addEventListener("click", function () { window.location.href = btn.getAttribute("data-go"); });
+    });
+  }
+
+  function renderC4Clue(group, spot, slug, first) {
     addClue(spot.id);
-    var num = clueNumber(slug, spot);
+    var num = "";
+    (cfg.c4Menu || []).forEach(function (item) { if (item.slug === slug) num = item.n; });
     render(
-      topHtml(group, cfg.course4.courseLabel) +
-      '<section class="panel">' +
-        '<p class="label">단서 ' + escapeHtml(num) + " / " + cfg.clueCount + "</p>" +
-        c4ChipsHtml() +
+      topHtml(group, "창고", "course4.html") +
+      '<article class="card reveal">' +
+        (first ? '<div class="found">찾았다!</div>' : "") +
+        '<p class="label">단서 ' + escapeHtml(num) + " / 4</p>" +
         '<p class="hero">' + escapeHtml(spot.l) + "</p>" +
-        '<p class="hint">단서 4장을 모아 자루를 찾으세요.</p>' +
-        '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
-          escapeHtml(cfg.ui.course4Back) +
-        "</a>" +
-      "</section>"
+      "</article>" +
+      '<a class="btn" href="course4.html">창고로</a>'
     );
   }
 
-  function renderC4Answer(group) {
-    var solved = localStorage.getItem(STORE_C4_SOLVED) === "1";
-    var body;
-    if (solved) {
-      body = '<p class="msg ok">' + escapeHtml(cfg.course4.success) + "</p>";
-    } else if (!c4Ready()) {
-      body =
-        c4LockHtml() +
-        '<form id="answer-form">' +
-          '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
-            escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off" disabled>' +
-          '<button class="btn" type="submit" disabled>' + escapeHtml(cfg.course4.answerSubmit) + "</button>" +
-        "</form>";
-    } else {
-      body =
-        '<p class="hint">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
-        '<form id="answer-form">' +
-          '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
-            escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off">' +
-          '<button class="btn" type="submit">' + escapeHtml(cfg.course4.answerSubmit) + "</button>" +
-        "</form>" +
-        '<p class="msg" id="answer-msg" hidden></p>';
-    }
+  function renderC5Item(group, spot, first) {
+    addC5Tile(spot.label, spot.letter);
+    var media = spot.img
+      ? '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">'
+      : '<p class="hero">' + escapeHtml(spot.text) + "</p>";
     render(
-      topHtml(group, cfg.course4.courseLabel) +
-      '<section class="panel">' +
-        '<p class="label">코스 4 정답</p>' +
-        c4ChipsHtml() +
-        '<p class="hero">' + escapeHtml(cfg.course4.answerTitle) + "</p>" +
-        body +
-        '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
-          escapeHtml(cfg.ui.course4Back) +
-        "</a>" +
-      "</section>"
+      topHtml(group, "고센", "course5.html") +
+      '<article class="card reveal">' +
+        (first ? '<div class="found">찾았다!</div>' : "") +
+        '<p class="label">' + escapeHtml(spot.label) + "번</p>" +
+        media +
+        '<div class="seal">' + escapeHtml(spot.letter) + "</div>" +
+        '<p class="hint">글자</p>' +
+      "</article>" +
+      '<a class="btn" href="course5.html">고센으로</a>'
     );
-    bindC4Answer(group);
   }
 
   function normalizeSack(value) {
-    return String(value || "")
-      .trim()
-      .replace(/번.*$/, "")
-      .replace(/자루/g, "")
-      .replace(/\s+/g, "")
-      .replace(/^0+/, "") || "0";
+    return String(value || "").trim().replace(/번.*$/, "").replace(/자루/g, "").replace(/\s+/g, "").replace(/^0+/, "") || "0";
   }
 
   function checkSack(value) {
-    var normalized = normalizeSack(value);
-    var n = parseInt(normalized, 10);
+    var n = parseInt(normalizeSack(value), 10);
     if (!n || n < cfg.sackMin || n > cfg.sackMax) return false;
     return sha256Hex(cfg.sackSalt + ":" + String(n)) === cfg.sackHash;
   }
 
-  function bindC4Answer(group) {
-    var form = $("answer-form");
-    if (!form) return;
-    if (!c4Ready()) {
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        renderC4Answer(group);
-      });
+  function waitLeft(key) {
+    var until = parseInt(localStorage.getItem(key) || "0", 10);
+    return Math.max(0, Math.ceil((until - Date.now()) / 1000));
+  }
+
+  function renderC4Answer(group) {
+    var solved = localStorage.getItem(STORE_C4_SOLVED) === "1";
+    var left = waitLeft(STORE_C4_WAIT);
+    var body;
+    if (solved) {
+      body = '<div class="chest-wrap burst">' + chestArt(true) + '</div><p class="msg ok">정답! 이제 줄 세우기로 가세요</p>';
+    } else if (!c4Ready()) {
+      body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="hero" style="font-size:24px">아직 잠겨 있어요</p><p class="hint">단서 ' + getClues().length + " / 4를 모두 찾으면 열 수 있어요</p>";
+    } else if (left > 0) {
+      body = '<div class="chest-wrap shake">' + chestArt(false) + '</div><p class="msg bad">다시 생각해 보세요</p><p class="timer" id="wait-timer">' + left + '</p><p class="hint">모래시계가 끝나면 다시 고를 수 있어요</p>';
+    } else {
+      var sacks = "";
+      for (var i = cfg.sackMin; i <= cfg.sackMax; i++) {
+        sacks += '<button type="button" class="sack" data-sack="' + i + '">' + i + "</button>";
+      }
+      body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="label">은잔이 든 자루</p><div class="sack-grid">' + sacks + '</div><button class="btn" type="button" id="sack-confirm">이 자루로 확인</button><p class="msg" id="answer-msg" hidden></p>';
+    }
+    render(topHtml(group, "창고", "course4.html") + '<section class="vault-panel">' + body + "</section>");
+    if (solved || !c4Ready()) return;
+    if (left > 0) {
+      tickWait(STORE_C4_WAIT, function () { renderC4Answer(group); });
       return;
     }
-    var waitUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
-    if (waitUntil > Date.now()) {
-      form.hidden = true;
-      var waitMsg = $("answer-msg");
-      waitMsg.hidden = false;
-      waitMsg.className = "msg bad";
-      waitMsg.textContent = cfg.course4.fail;
-    }
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      if (!c4Ready()) {
-        renderC4Answer(group);
-        return;
-      }
-      var input = $("sack-input");
-      var msg = $("answer-msg");
-      if (!input || !msg) return;
-      var lockedUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
-      if (lockedUntil > Date.now()) {
-        msg.hidden = false;
-        msg.className = "msg bad";
-        msg.textContent = cfg.course4.fail;
-        return;
-      }
-      var ok = checkSack(input.value);
-      msg.hidden = false;
-      if (ok) {
+    var picked = null;
+    app.querySelectorAll("[data-sack]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        picked = btn.getAttribute("data-sack");
+        app.querySelectorAll("[data-sack]").forEach(function (other) { other.classList.remove("on"); });
+        btn.classList.add("on");
+      });
+    });
+    $("sack-confirm").addEventListener("click", function () {
+      if (!c4Ready() || !picked) return;
+      if (checkSack(picked)) {
         localStorage.setItem(STORE_C4_SOLVED, "1");
         localStorage.removeItem(STORE_C4_WAIT);
         renderC4Answer(group);
       } else {
-        localStorage.setItem(
-          STORE_C4_WAIT,
-          String(Date.now() + (cfg.course4.waitSeconds || 20) * 1000)
-        );
-        msg.className = "msg bad";
-        msg.textContent = cfg.course4.fail;
-        form.hidden = true;
+        localStorage.setItem(STORE_C4_WAIT, String(Date.now() + (cfg.course4.waitSeconds || 20) * 1000));
+        renderC4Answer(group);
       }
     });
-  }
-
-  function c5NumberRow(selected) {
-    var opened = getOpened();
-    return (cfg.c5Menu || []).map(function (item) {
-      var seen = opened.indexOf(item.slug) !== -1;
-      var on = selected && String(item.n) === String(selected);
-      return (
-        '<button type="button" class="' + (on ? "on " : "") + (seen ? "seen" : "") +
-          '" data-c5="' + escapeHtml(item.slug) + '">' + item.n + "</button>"
-      );
-    }).join("");
-  }
-
-  function bindC5Numbers() {
-    app.querySelectorAll("[data-c5]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        window.location.href = cfg.ui.course5Path + "?q=" + encodeURIComponent(btn.getAttribute("data-c5"));
-      });
-    });
-  }
-
-  function c5ItemHtml(spot) {
-    if (!spot) {
-      return '<p class="hint">' + escapeHtml(cfg.course5.emptyHint) + "</p>";
-    }
-    var kind = spot.img ? "번 사진" : "번 문장";
-    var media = spot.img
-      ? '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">'
-      : '<p class="hero">' + escapeHtml(spot.text) + "</p>";
-    return (
-      '<p class="label">' + escapeHtml(spot.label) + kind + "</p>" +
-      media +
-      '<div class="letter-tile">' + escapeHtml(spot.letter) + "</div>" +
-      '<p class="caption">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
-      '<p class="hint">본문 카드와 비교하세요.</p>'
-    );
-  }
-
-  function c5Missing() {
-    var opened = getOpened();
-    return (cfg.c5Menu || []).filter(function (item) {
-      return opened.indexOf(item.slug) === -1;
-    });
-  }
-
-  function c5Ready() {
-    return (cfg.c5Menu || []).length === cfg.c5Count && c5Missing().length === 0;
-  }
-
-  function c5LockHtml() {
-    var missing = c5Missing();
-    var found = cfg.c5Count - missing.length;
-    var names = missing.map(function (item) { return item.n; }).join(", ");
-    return (
-      '<p class="lock">' + cfg.c5Count + "개 중 " + found + "개 확인 — " +
-        escapeHtml(cfg.ui.c5Lock) +
-        (names ? "<br>" + escapeHtml(cfg.ui.c5Missing) + " " + escapeHtml(names) : "") +
-      "</p>"
-    );
-  }
-
-  function c5AnswerHtml() {
-    var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
-    if (solved) {
-      return '<p class="msg ok">' + escapeHtml(cfg.course5.success) + "</p>";
-    }
-    if (!c5Ready()) {
-      return (
-        c5LockHtml() +
-        '<form id="word-form">' +
-          '<input id="word-input" type="text" maxlength="20" placeholder="' +
-            escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off" disabled>' +
-          '<button class="btn" type="submit" disabled>' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
-        "</form>"
-      );
-    }
-    var tiles = getC5Tiles();
-    var tileHtml = tiles.map(function (tile, idx) {
-      return '<button type="button" class="tile" data-tile="' + idx + '">' +
-        escapeHtml(tile.letter) + "</button>";
-    }).join("");
-    return (
-      '<p class="hint">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
-      '<p class="caption">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
-      '<div class="tile-row" id="tile-row">' + tileHtml + "</div>" +
-      '<form id="word-form">' +
-        '<input id="word-input" type="text" maxlength="20" placeholder="' +
-          escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off">' +
-        '<button class="btn" type="submit">' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
-      "</form>" +
-      '<button type="button" class="text-btn" id="tile-clear">' +
-        escapeHtml(cfg.course5.tilesClear) +
-      "</button>" +
-      '<p class="msg" id="word-msg" hidden></p>'
-    );
-  }
-
-  function renderC5Page(group, spot) {
-    if (spot) addC5Tile(spot.label, spot.letter);
-    render(
-      topHtml(group, cfg.course5.courseLabel) +
-      '<div class="num-grid">' + c5NumberRow(spot ? spot.label : null) + "</div>" +
-      '<section class="panel">' +
-        c5ItemHtml(spot) +
-        '<div class="answer-block" id="c5-answer">' +
-          '<p class="label">코스 5 정답</p>' +
-          '<p class="hero">' + escapeHtml(cfg.course5.answerTitle) + "</p>" +
-          c5AnswerHtml() +
-        "</div>" +
-      "</section>"
-    );
-    bindC5Numbers();
-    bindC5Answer(group, spot);
   }
 
   function normalizeWord(value) {
@@ -646,26 +492,31 @@
     return sha256Hex(cfg.wordSalt + ":" + normalized) === cfg.wordHash;
   }
 
-  function bindC5Answer(group, spot) {
-    var form = $("word-form");
-    if (!form) return;
-    if (!c5Ready()) {
-      form.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        renderC5Page(group, spot);
-      });
+  function renderC5Answer(group) {
+    var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
+    var left = waitLeft(STORE_C5_WAIT);
+    var body;
+    if (solved) {
+      body = '<div class="chest-wrap burst">' + chestArt(true) + '</div><p class="msg ok">정답! 사랑의 암호를 완성했어요</p>';
+    } else if (!c5Ready()) {
+      var missing = c5Missing().map(function (item) { return item.n; }).join(", ");
+      body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="hero" style="font-size:24px">아직 잠겨 있어요</p><p class="hint">12개 중 ' + (cfg.c5Count - c5Missing().length) + '개 확인</p><p class="hint">남은 번호 ' + escapeHtml(missing) + '</p>';
+    } else if (left > 0) {
+      body = '<div class="chest-wrap shake">' + chestArt(false) + '</div><p class="msg bad">아직 아니에요</p><p class="timer" id="wait-timer">' + left + '</p><p class="hint">모래시계가 끝나면 다시 맞춰 보세요</p>';
+    } else {
+      var tiles = getC5Tiles().map(function (tile, idx) {
+        return '<button type="button" class="tile" data-tile="' + idx + '">' + escapeHtml(tile.letter) + "</button>";
+      }).join("");
+      body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="label">모은 글자를 순서대로 누르세요</p><div class="tile-row">' + tiles + '</div><input id="word-input" type="text" maxlength="20" placeholder="단어" autocomplete="off"><button class="btn" type="button" id="word-confirm">확인</button><button type="button" class="text-btn" id="tile-clear">지우기</button><p class="msg" id="word-msg" hidden></p>';
+    }
+    render(topHtml(group, "고센", "course5.html") + '<section class="vault-panel">' + body + "</section>");
+    if (solved || !c5Ready()) return;
+    if (left > 0) {
+      tickWait(STORE_C5_WAIT, function () { renderC5Answer(group); });
       return;
     }
     var input = $("word-input");
     var tiles = getC5Tiles();
-    var waitUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
-    if (waitUntil > Date.now()) {
-      form.hidden = true;
-      var waitMsg = $("word-msg");
-      waitMsg.hidden = false;
-      waitMsg.className = "msg bad";
-      waitMsg.textContent = cfg.course5.fail;
-    }
     app.querySelectorAll("[data-tile]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var tile = tiles[parseInt(btn.getAttribute("data-tile"), 10)];
@@ -674,50 +525,36 @@
         btn.classList.add("used");
       });
     });
-    var clearBtn = $("tile-clear");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        input.value = "";
-        app.querySelectorAll("[data-tile]").forEach(function (btn) {
-          btn.classList.remove("used");
-        });
-      });
-    }
-    form.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      if (!c5Ready()) {
-        renderC5Page(group, spot);
-        return;
-      }
-      var msg = $("word-msg");
-      if (!msg || !input) return;
-      var lockedUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
-      if (lockedUntil > Date.now()) {
-        msg.hidden = false;
-        msg.className = "msg bad";
-        msg.textContent = cfg.course5.fail;
-        return;
-      }
-      msg.hidden = false;
+    $("tile-clear").addEventListener("click", function () {
+      input.value = "";
+      app.querySelectorAll("[data-tile]").forEach(function (btn) { btn.classList.remove("used"); });
+    });
+    $("word-confirm").addEventListener("click", function () {
+      if (!c5Ready()) return;
       if (checkWord(input.value)) {
         localStorage.setItem(STORE_C5_SOLVED, "1");
         localStorage.removeItem(STORE_C5_WAIT);
-        renderC5Page(group, spot);
+        renderC5Answer(group);
       } else {
-        localStorage.setItem(
-          STORE_C5_WAIT,
-          String(Date.now() + (cfg.course5.waitSeconds || 20) * 1000)
-        );
-        msg.className = "msg bad";
-        msg.textContent = cfg.course5.fail;
-        form.hidden = true;
+        localStorage.setItem(STORE_C5_WAIT, String(Date.now() + (cfg.course5.waitSeconds || 20) * 1000));
+        renderC5Answer(group);
       }
     });
   }
 
-  function go(path) {
-    window.location.replace(path);
+  function tickWait(key, done) {
+    var el = $("wait-timer");
+    var timer = setInterval(function () {
+      var left = waitLeft(key);
+      if (el) el.textContent = String(left);
+      if (left <= 0) {
+        clearInterval(timer);
+        done();
+      }
+    }, 250);
   }
+
+  function go(path) { window.location.replace(path); }
 
   function route(slug) {
     var group = getGroup();
@@ -725,40 +562,31 @@
       renderPickGroup(slug);
       return;
     }
-
     var spot = slug ? readSpot(slug) : null;
     if (slug && !spot) {
       renderUnknown(group);
       return;
     }
+    var first = !!(slug && getOpened().indexOf(slug) === -1);
     if (spot) markOpened(slug);
 
     if (spot && spot.k === "start") {
-      if (page !== "home") {
-        go("./");
-        return;
-      }
+      if (page !== "home") { go("./"); return; }
       renderHome(group);
       return;
     }
 
     if (page === "c4" || (spot && (spot.k === "c4c" || spot.k === "c4a"))) {
       if (spot && (spot.k === "c5" || spot.k === "c5a")) {
-        go(cfg.ui.course5Path + (slug ? "?q=" + encodeURIComponent(slug) : ""));
+        go(cfg.ui.course5Path + "?q=" + encodeURIComponent(slug));
         return;
       }
-      if (page !== "c4" && spot && (spot.k === "c4c" || spot.k === "c4a")) {
+      if (page !== "c4" && spot) {
         go(cfg.ui.course4Path + "?q=" + encodeURIComponent(slug));
         return;
       }
-      if (spot && spot.k === "c4c") {
-        renderC4Clue(group, spot, slug);
-        return;
-      }
-      if (spot && spot.k === "c4a") {
-        renderC4Answer(group);
-        return;
-      }
+      if (spot && spot.k === "c4c") { renderC4Clue(group, spot, slug, first); return; }
+      if (spot && spot.k === "c4a") { renderC4Answer(group); return; }
       renderC4Home(group);
       return;
     }
@@ -772,18 +600,13 @@
         go(cfg.ui.course5Path + (slug ? "?q=" + encodeURIComponent(slug) : ""));
         return;
       }
-      if (spot && spot.k === "c5") {
-        renderC5Page(group, spot);
-        return;
-      }
-      renderC5Page(group, null);
+      if (spot && spot.k === "c5") { renderC5Item(group, spot, first); return; }
+      if (spot && spot.k === "c5a") { renderC5Answer(group); return; }
+      renderC5Home(group);
       return;
     }
 
-    if (!slug) {
-      renderHome(group);
-      return;
-    }
+    if (!slug) { renderHome(group); return; }
     renderUnknown(group);
   }
 
@@ -794,10 +617,7 @@
       tapCount += 1;
       clearTimeout(tapTimer);
       tapTimer = setTimeout(function () { tapCount = 0; }, 1600);
-      if (tapCount >= TAP_NEED) {
-        tapCount = 0;
-        openReset();
-      }
+      if (tapCount >= TAP_NEED) { tapCount = 0; openReset(); }
     });
   }
 
@@ -807,16 +627,11 @@
     $("reset-msg").hidden = true;
     $("reset-pin").focus();
   }
-
-  function closeReset() {
-    overlay.hidden = true;
-  }
-
+  function closeReset() { overlay.hidden = true; }
   function tryReset() {
     var pin = $("reset-pin").value.trim();
-    var ok = sha256Hex(cfg.pinSalt + ":" + pin) === cfg.pinHash;
     var msg = $("reset-msg");
-    if (!ok) {
+    if (sha256Hex(cfg.pinSalt + ":" + pin) !== cfg.pinHash) {
       msg.hidden = false;
       msg.className = "msg bad";
       msg.textContent = cfg.ui.resetWrong;
@@ -826,21 +641,9 @@
     closeReset();
     window.location.href = "./";
   }
-
-  function openStartOver() {
-    var box = $("start-overlay");
-    if (box) box.hidden = false;
-  }
-
-  function closeStartOver() {
-    var box = $("start-overlay");
-    if (box) box.hidden = true;
-  }
-
-  function confirmStartOver() {
-    clearProgress();
-    window.location.href = "./";
-  }
+  function openStartOver() { var box = $("start-overlay"); if (box) box.hidden = false; }
+  function closeStartOver() { var box = $("start-overlay"); if (box) box.hidden = true; }
+  function confirmStartOver() { clearProgress(); window.location.href = "./"; }
 
   function initOverlay() {
     $("reset-title").textContent = cfg.ui.resetTitle;
@@ -849,14 +652,8 @@
     $("reset-confirm").textContent = cfg.ui.resetConfirm;
     $("reset-cancel").textContent = cfg.ui.resetCancel;
     $("reset-cancel").addEventListener("click", closeReset);
-    $("reset-form").addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      tryReset();
-    });
-    overlay.addEventListener("click", function (ev) {
-      if (ev.target === overlay) closeReset();
-    });
-
+    $("reset-form").addEventListener("submit", function (ev) { ev.preventDefault(); tryReset(); });
+    overlay.addEventListener("click", function (ev) { if (ev.target === overlay) closeReset(); });
     var startOverlay = $("start-overlay");
     if (!startOverlay) return;
     $("start-title").textContent = cfg.ui.restartAsk;
@@ -864,16 +661,13 @@
     $("start-confirm").textContent = cfg.ui.restartConfirm;
     $("start-cancel").addEventListener("click", closeStartOver);
     $("start-confirm").addEventListener("click", confirmStartOver);
-    startOverlay.addEventListener("click", function (ev) {
-      if (ev.target === startOverlay) closeStartOver();
-    });
+    startOverlay.addEventListener("click", function (ev) { if (ev.target === startOverlay) closeStartOver(); });
   }
 
   if (!cfg) {
     app.innerHTML = "<p>설정 파일을 불러오지 못했습니다.</p>";
     return;
   }
-
   if (page === "home") document.title = cfg.event.title;
   document.body.setAttribute("data-page", page);
   initOverlay();
