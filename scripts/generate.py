@@ -20,6 +20,7 @@ import argparse
 import base64
 import hashlib
 import json
+import re
 import secrets
 import string
 from pathlib import Path
@@ -35,6 +36,19 @@ PICK_DATA_PATH = ROOT / "js" / "pick-data.js"
 
 SLUG_ALPHABET = string.ascii_lowercase + string.digits
 SLUG_LENGTH = 14
+HTML_PAGES = (
+    "index.html",
+    "course4.html",
+    "course5.html",
+    "404.html",
+    "pick.html",
+    "print.html",
+    "staff.html",
+    "cards.html",
+)
+ASSET_REF = re.compile(
+    r"""(?P<attr>href|src)=(?P<quote>["'])(?P<path>(?:css|js)/[^"'?]+)(?:\?v=[^"']*)?(?P=quote)"""
+)
 
 
 def load_json(path: Path) -> dict:
@@ -47,6 +61,33 @@ def dump_json(path: Path, data: dict) -> None:
     with path.open("w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
         f.write("\n")
+
+
+def asset_version(rel_path: str) -> str:
+    data = (ROOT / rel_path).read_bytes()
+    return hashlib.sha256(data).hexdigest()[:8]
+
+
+def bust_html_assets() -> None:
+    """Point CSS/JS tags at ?v=<content hash> so a deploy is not stuck in cache."""
+    for name in HTML_PAGES:
+        path = ROOT / name
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+
+        def replace(match: re.Match[str]) -> str:
+            rel = match.group("path")
+            asset = ROOT / rel
+            if not asset.is_file():
+                return match.group(0)
+            version = asset_version(rel)
+            quote = match.group("quote")
+            return f"{match.group('attr')}={quote}{rel}?v={version}{quote}"
+
+        updated = ASSET_REF.sub(replace, text)
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
 
 
 def write_js(path: Path, global_name: str, data: dict, banner: str) -> None:
@@ -645,6 +686,7 @@ def main() -> None:
     game = load_json(CONTENT_PATH)
     slugs = ensure_slugs(game, new_slugs=args.new_slugs)
     build_outputs(game, slugs)
+    bust_html_assets()
 
     c5_real = sum(1 for x in game["course5"]["items"] if x["role"] == "real")
     c5_fake = sum(1 for x in game["course5"]["items"] if x["role"] == "fake")
