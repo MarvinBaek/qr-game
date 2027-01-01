@@ -99,20 +99,22 @@
       return buttonHtml(cfg.ui.pickClue + " " + item.n, item.slug, opened);
     }).join("");
     var c5 = pick.c5.map(function (item) {
-      return buttonHtml(String(item.n), item.slug, opened, "compact");
+      return buttonHtml(item.label, item.slug, opened, "compact");
     }).join("");
 
     app.innerHTML =
       headerHtml(group) +
       '<section class="card">' +
         "<h2>" + escapeHtml(cfg.ui.pickTitle) + "</h2>" +
-        '<p class="lead">' + escapeHtml(cfg.ui.pickHint) + "</p>" +
+        '<p class="temp-note">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
         '<p class="course-tag">' + escapeHtml(cfg.ui.pickCourse4) + "</p>" +
         '<div class="pick-grid c4">' + c4 +
           buttonHtml(cfg.ui.pickAnswer, pick.c4answer, opened, "wide") +
         "</div>" +
         '<p class="course-tag pick-gap">' + escapeHtml(cfg.ui.pickCourse5) + "</p>" +
-        '<div class="pick-grid c5">' + c5 + "</div>" +
+        '<div class="pick-grid c5">' + c5 +
+          buttonHtml(cfg.ui.pickAnswer, pick.c5answer, opened, "wide") +
+        "</div>" +
         '<a class="btn secondary pick-home" href="./">' + escapeHtml(cfg.ui.pickHome) + "</a>" +
       "</section>";
 

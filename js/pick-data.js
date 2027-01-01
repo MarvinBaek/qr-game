@@ -21,52 +21,53 @@ window.PICK_DATA = {
   "c4answer": "9pmhzicv8sgyco",
   "c5": [
     {
-      "n": 1,
-      "slug": "px4pzhtemw612j"
-    },
-    {
-      "n": 2,
-      "slug": "pamj0v3y07d0w0"
-    },
-    {
-      "n": 3,
-      "slug": "d18j8u6tq1fgqt"
-    },
-    {
-      "n": 4,
-      "slug": "v8dr1xq8n1bwsu"
-    },
-    {
-      "n": 5,
-      "slug": "7z0iahacna4mts"
-    },
-    {
-      "n": 6,
-      "slug": "7rhtst5gja3l12"
-    },
-    {
-      "n": 7,
-      "slug": "vpb404dv6yddrg"
-    },
-    {
-      "n": 8,
-      "slug": "z45h4q46j7fbzu"
-    },
-    {
-      "n": 9,
-      "slug": "5ip39ibdb1vzho"
-    },
-    {
-      "n": 10,
-      "slug": "m0jcwd1ag02dv8"
-    },
-    {
-      "n": 11,
+      "label": "A",
       "slug": "eec3vuejapacuw"
     },
     {
-      "n": 12,
+      "label": "B",
+      "slug": "vpb404dv6yddrg"
+    },
+    {
+      "label": "C",
+      "slug": "7z0iahacna4mts"
+    },
+    {
+      "label": "D",
       "slug": "8g8dm1cfgjco8h"
+    },
+    {
+      "label": "E",
+      "slug": "z45h4q46j7fbzu"
+    },
+    {
+      "label": "F",
+      "slug": "5ip39ibdb1vzho"
+    },
+    {
+      "label": "G",
+      "slug": "v8dr1xq8n1bwsu"
+    },
+    {
+      "label": "H",
+      "slug": "pamj0v3y07d0w0"
+    },
+    {
+      "label": "I",
+      "slug": "d18j8u6tq1fgqt"
+    },
+    {
+      "label": "J",
+      "slug": "m0jcwd1ag02dv8"
+    },
+    {
+      "label": "K",
+      "slug": "px4pzhtemw612j"
+    },
+    {
+      "label": "L",
+      "slug": "7rhtst5gja3l12"
     }
-  ]
+  ],
+  "c5answer": "g3tcm0vqxz2gxm"
 };

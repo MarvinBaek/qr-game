@@ -4,8 +4,10 @@
   var STORE_GROUP = "qrGame.group";
   var STORE_C4 = "qrGame.c4.clues";
   var STORE_C4_SOLVED = "qrGame.c4.solved";
-  var STORE_C5 = "qrGame.c5.opened";
+  var STORE_C5 = "qrGame.c5.tiles";
   var STORE_C4_WAIT = "qrGame.c4.waitUntil";
+  var STORE_C5_WAIT = "qrGame.c5.waitUntil";
+  var STORE_C5_SOLVED = "qrGame.c5.solved";
   var STORE_OPENED = "qrGame.opened";
   var TAP_NEED = 5;
 
@@ -55,16 +57,16 @@
     return list;
   }
 
-  function getC5Opened() {
+  function getC5Tiles() {
     var list = loadJson(STORE_C5, []);
     return Array.isArray(list) ? list : [];
   }
 
-  function addC5Opened(num) {
-    var list = getC5Opened();
-    if (list.indexOf(num) === -1) {
-      list.push(num);
-      list.sort(function (a, b) { return a - b; });
+  function addC5Tile(label, letter) {
+    var list = getC5Tiles();
+    var exists = list.some(function (tile) { return tile.label === label; });
+    if (!exists) {
+      list.push({ label: label, letter: letter });
       saveJson(STORE_C5, list);
     }
     return list;
@@ -271,9 +273,18 @@
     });
   }
 
+  function slotsHtml(total, got, mark) {
+    var html = '<div class="slots">';
+    for (var i = 0; i < total; i++) {
+      html += '<div class="slot' + (i < got ? " got" : "") + '">' + (i < got ? mark : "") + "</div>";
+    }
+    html += "</div>";
+    return html;
+  }
+
   function renderHome(group) {
     var clues = getClues();
-    var opened = getC5Opened();
+    var tiles = getC5Tiles();
     render(
       headerHtml(group) +
       '<section class="card">' +
@@ -283,9 +294,11 @@
         '<div class="home-stats">' +
           '<div class="stat">' + escapeHtml(cfg.course4.courseLabel) + " · " +
             escapeHtml(cfg.course4.progressLabel) + " " + clues.length + "/" + cfg.clueCount +
+            slotsHtml(cfg.clueCount, clues.length, "✓") +
           "</div>" +
           '<div class="stat">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-            escapeHtml(cfg.course5.progressLabel) + " " + opened.length + "/" + cfg.c5Count +
+            escapeHtml(cfg.course5.progressLabel) + " " + tiles.length + "/" + cfg.c5Count +
+            slotsHtml(cfg.c5Count, tiles.length, "✓") +
           "</div>" +
         "</div>" +
         pickLinkHtml() +
@@ -314,6 +327,7 @@
         '<p class="quote">' + escapeHtml(spot.l) + "</p>" +
         '<p class="progress">' + escapeHtml(cfg.course4.progressLabel) + " " +
           clues.length + "/" + cfg.clueCount + "</p>" +
+        slotsHtml(cfg.clueCount, clues.length, "✓") +
         pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
@@ -390,6 +404,7 @@
         msg.className = "msg ok";
         msg.textContent = cfg.course4.success;
         form.hidden = true;
+        msg.parentNode.classList.add("celebrate");
       } else {
         localStorage.setItem(
           STORE_C4_WAIT,
@@ -403,7 +418,7 @@
   }
 
   function renderC5(group, spot) {
-    var opened = addC5Opened(spot.num);
+    var tiles = addC5Tile(spot.label, spot.letter);
     var media = "";
     if (spot.img) {
       media = '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">';
@@ -415,16 +430,106 @@
       '<section class="card">' +
         '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
           escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>QR " + escapeHtml(spot.num) + "</h2>" +
+        "<h2>표식 " + escapeHtml(spot.label) + "</h2>" +
         media +
         '<p class="lead">' + escapeHtml(cfg.course5.judgeHint) + "</p>" +
         '<p class="letter-label">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
         '<p class="letter">' + escapeHtml(spot.letter) + "</p>" +
         '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
-          opened.length + "/" + cfg.c5Count + "</p>" +
+          tiles.length + "/" + cfg.c5Count + "</p>" +
         pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
+  }
+
+  function normalizeWord(value) {
+    return String(value || "").replace(/\s+/g, "");
+  }
+
+  function checkWord(value) {
+    var normalized = normalizeWord(value);
+    if (!normalized) return false;
+    return sha256Hex(cfg.wordSalt + ":" + normalized) === cfg.wordHash;
+  }
+
+  function renderC5Answer(group) {
+    var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
+    var tiles = getC5Tiles();
+    var tileHtml = tiles.map(function (tile, idx) {
+      return '<button type="button" class="tile" data-tile="' + idx + '">' +
+        escapeHtml(tile.letter) + "</button>";
+    }).join("");
+    var body;
+    if (solved) {
+      body =
+        '<div class="celebrate"><div class="burst">✦</div>' +
+        '<p class="msg ok">' + escapeHtml(cfg.course5.success) + "</p></div>";
+    } else {
+      body =
+        '<p class="lead">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
+        '<p class="letter-label">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
+        '<div class="tile-row" id="tile-row">' + tileHtml + "</div>" +
+        '<form id="word-form">' +
+          '<input id="word-input" type="text" maxlength="20" placeholder="' +
+            escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off">' +
+          '<button class="btn" type="submit">' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
+        "</form>" +
+        '<p class="msg" id="word-msg" hidden></p>';
+    }
+    render(
+      headerHtml(group) +
+      '<section class="card">' +
+        '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
+          escapeHtml(cfg.course5.title) + "</p>" +
+        "<h2>" + escapeHtml(cfg.course5.answerTitle) + "</h2>" +
+        body +
+        pickLinkHtml(cfg.ui.pickBack) +
+      "</section>"
+    );
+    var form = $("word-form");
+    if (!form) return;
+    var input = $("word-input");
+    var waitUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
+    if (waitUntil > Date.now()) {
+      form.hidden = true;
+      var waitMsg = $("word-msg");
+      waitMsg.hidden = false;
+      waitMsg.className = "msg bad";
+      waitMsg.textContent = cfg.course5.fail;
+    }
+    app.querySelectorAll("[data-tile]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var tile = tiles[parseInt(btn.getAttribute("data-tile"), 10)];
+        if (!tile) return;
+        input.value = normalizeWord(input.value) + tile.letter;
+        btn.classList.add("used");
+      });
+    });
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var msg = $("word-msg");
+      var lockedUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
+      if (lockedUntil > Date.now()) {
+        msg.hidden = false;
+        msg.className = "msg bad";
+        msg.textContent = cfg.course5.fail;
+        return;
+      }
+      msg.hidden = false;
+      if (checkWord(input.value)) {
+        localStorage.setItem(STORE_C5_SOLVED, "1");
+        localStorage.removeItem(STORE_C5_WAIT);
+        renderC5Answer(group);
+      } else {
+        localStorage.setItem(
+          STORE_C5_WAIT,
+          String(Date.now() + (cfg.course5.waitSeconds || 20) * 1000)
+        );
+        msg.className = "msg bad";
+        msg.textContent = cfg.course5.fail;
+        form.hidden = true;
+      }
+    });
   }
 
   function route(slug) {
@@ -457,6 +562,10 @@
     }
     if (spot.k === "c5") {
       renderC5(group, spot);
+      return;
+    }
+    if (spot.k === "c5a") {
+      renderC5Answer(group);
       return;
     }
     renderUnknown(group);
@@ -502,6 +611,8 @@
     localStorage.removeItem(STORE_C4_SOLVED);
     localStorage.removeItem(STORE_C5);
     localStorage.removeItem(STORE_C4_WAIT);
+    localStorage.removeItem(STORE_C5_WAIT);
+    localStorage.removeItem(STORE_C5_SOLVED);
     localStorage.removeItem(STORE_OPENED);
     closeReset();
     renderPickGroup(querySlug());
