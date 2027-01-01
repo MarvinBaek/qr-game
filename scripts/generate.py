@@ -398,6 +398,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "emptyHint": game["course5"]["emptyHint"],
         },
         "spots": spots,
+        "c4Answer": slugs["c4answer"],
         "c4Menu": [{"n": item["n"], "slug": item["slug"]} for item in slugs["pick"]["c4clues"]],
         "c5Menu": [{"n": int(item["n"]), "slug": item["slug"]} for item in slugs["pick"]["c5"]],
     }
