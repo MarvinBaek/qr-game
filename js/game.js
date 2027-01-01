@@ -296,11 +296,11 @@
         "<h2>" + escapeHtml(cfg.ui.homeChoose) + "</h2>" +
         '<p class="hint">' + escapeHtml(cfg.ui.homeScanHint) + "</p>" +
         '<div class="stack">' +
-          '<a class="choice" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
+          '<a class="choice c4" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
             "<strong>" + escapeHtml(cfg.ui.course4Entry) + "</strong>" +
             "<span>" + escapeHtml(cfg.course4.intro) + "</span>" +
           "</a>" +
-          '<a class="choice" href="' + escapeHtml(cfg.ui.course5Path) + '">' +
+          '<a class="choice c5" href="' + escapeHtml(cfg.ui.course5Path) + '">' +
             "<strong>" + escapeHtml(cfg.ui.course5Entry) + "</strong>" +
             "<span>" + escapeHtml(cfg.course5.intro) + "</span>" +
           "</a>" +
@@ -350,6 +350,37 @@
     return match ? match[1] : "";
   }
 
+  function c4Missing() {
+    var found = getClues();
+    return (cfg.c4Menu || []).filter(function (item) {
+      return found.indexOf(item.id) === -1;
+    });
+  }
+
+  function c4Ready() {
+    return c4Missing().length === 0 && (cfg.c4Menu || []).length === cfg.clueCount;
+  }
+
+  function c4ChipsHtml() {
+    var found = getClues();
+    return '<div class="chips">' + (cfg.c4Menu || []).map(function (item) {
+      var got = found.indexOf(item.id) !== -1;
+      return '<div class="chip' + (got ? " got" : "") + '">' + item.n + "</div>";
+    }).join("") + "</div>";
+  }
+
+  function c4LockHtml() {
+    var missing = c4Missing();
+    var found = cfg.clueCount - missing.length;
+    var names = missing.map(function (item) { return item.n; }).join(", ");
+    return (
+      '<p class="lock">단서 ' + found + " / " + cfg.clueCount + " — " +
+        escapeHtml(cfg.ui.c4Lock) +
+        (names ? "<br>" + escapeHtml(cfg.ui.c4Missing) + " " + escapeHtml(names) : "") +
+      "</p>"
+    );
+  }
+
   function renderC4Home(group) {
     var clues = getClues();
     render(
@@ -359,6 +390,7 @@
         '<p class="hint">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
         '<p class="label">' + escapeHtml(cfg.course4.progressLabel) + " " +
           clues.length + " / " + cfg.clueCount + "</p>" +
+        c4ChipsHtml() +
         '<div class="clue-grid">' + c4ClueButtons(null) + "</div>" +
         '<a class="btn" href="' + escapeHtml(cfg.ui.course4Path) + "?q=" +
           encodeURIComponent(cfg.c4Answer) + '">정답 입력</a>' +
@@ -374,6 +406,7 @@
       topHtml(group, cfg.course4.courseLabel) +
       '<section class="panel">' +
         '<p class="label">단서 ' + escapeHtml(num) + " / " + cfg.clueCount + "</p>" +
+        c4ChipsHtml() +
         '<p class="hero">' + escapeHtml(spot.l) + "</p>" +
         '<p class="hint">단서 4장을 모아 자루를 찾으세요.</p>' +
         '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
@@ -388,6 +421,14 @@
     var body;
     if (solved) {
       body = '<p class="msg ok">' + escapeHtml(cfg.course4.success) + "</p>";
+    } else if (!c4Ready()) {
+      body =
+        c4LockHtml() +
+        '<form id="answer-form">' +
+          '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
+            escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off" disabled>' +
+          '<button class="btn" type="submit" disabled>' + escapeHtml(cfg.course4.answerSubmit) + "</button>" +
+        "</form>";
     } else {
       body =
         '<p class="hint">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
@@ -402,6 +443,7 @@
       topHtml(group, cfg.course4.courseLabel) +
       '<section class="panel">' +
         '<p class="label">코스 4 정답</p>' +
+        c4ChipsHtml() +
         '<p class="hero">' + escapeHtml(cfg.course4.answerTitle) + "</p>" +
         body +
         '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
@@ -431,6 +473,13 @@
   function bindC4Answer(group) {
     var form = $("answer-form");
     if (!form) return;
+    if (!c4Ready()) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        renderC4Answer(group);
+      });
+      return;
+    }
     var waitUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
     if (waitUntil > Date.now()) {
       form.hidden = true;
@@ -441,8 +490,13 @@
     }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (!c4Ready()) {
+        renderC4Answer(group);
+        return;
+      }
       var input = $("sack-input");
       var msg = $("answer-msg");
+      if (!input || !msg) return;
       var lockedUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
       if (lockedUntil > Date.now()) {
         msg.hidden = false;
@@ -505,10 +559,43 @@
     );
   }
 
+  function c5Missing() {
+    var opened = getOpened();
+    return (cfg.c5Menu || []).filter(function (item) {
+      return opened.indexOf(item.slug) === -1;
+    });
+  }
+
+  function c5Ready() {
+    return (cfg.c5Menu || []).length === cfg.c5Count && c5Missing().length === 0;
+  }
+
+  function c5LockHtml() {
+    var missing = c5Missing();
+    var found = cfg.c5Count - missing.length;
+    var names = missing.map(function (item) { return item.n; }).join(", ");
+    return (
+      '<p class="lock">' + cfg.c5Count + "개 중 " + found + "개 확인 — " +
+        escapeHtml(cfg.ui.c5Lock) +
+        (names ? "<br>" + escapeHtml(cfg.ui.c5Missing) + " " + escapeHtml(names) : "") +
+      "</p>"
+    );
+  }
+
   function c5AnswerHtml() {
     var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
     if (solved) {
       return '<p class="msg ok">' + escapeHtml(cfg.course5.success) + "</p>";
+    }
+    if (!c5Ready()) {
+      return (
+        c5LockHtml() +
+        '<form id="word-form">' +
+          '<input id="word-input" type="text" maxlength="20" placeholder="' +
+            escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off" disabled>' +
+          '<button class="btn" type="submit" disabled>' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
+        "</form>"
+      );
     }
     var tiles = getC5Tiles();
     var tileHtml = tiles.map(function (tile, idx) {
@@ -562,6 +649,13 @@
   function bindC5Answer(group, spot) {
     var form = $("word-form");
     if (!form) return;
+    if (!c5Ready()) {
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        renderC5Page(group, spot);
+      });
+      return;
+    }
     var input = $("word-input");
     var tiles = getC5Tiles();
     var waitUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
@@ -591,7 +685,12 @@
     }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
+      if (!c5Ready()) {
+        renderC5Page(group, spot);
+        return;
+      }
       var msg = $("word-msg");
+      if (!msg || !input) return;
       var lockedUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
       if (lockedUntil > Date.now()) {
         msg.hidden = false;
@@ -776,6 +875,7 @@
   }
 
   if (page === "home") document.title = cfg.event.title;
+  document.body.setAttribute("data-page", page);
   initOverlay();
   route(querySlug());
 })();
