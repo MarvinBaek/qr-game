@@ -420,3 +420,27 @@ a.btn.secondary {
   box-shadow: 0 4px 0 #3a260e;
   color: #fff;
 }
+
+.qr-photo {
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+  margin: 8px 0 12px;
+}
+
+.letter-label {
+  margin: 8px 0 0;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.letter {
+  margin: 0;
+  text-align: center;
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--blood-dark);
+  line-height: 1.1;
+}
