@@ -20,7 +20,8 @@
     document.getElementById("code-value").textContent = data.fullCode;
     document.getElementById("frag-value").textContent = data.fragments.join(" / ");
     document.getElementById("base-value").textContent = data.baseUrl;
-    document.getElementById("pick-url").textContent = data.pickUrl || "pick.html";
+    document.getElementById("course4-url").textContent = data.course4Url || "course4.html";
+    document.getElementById("course5-url").textContent = data.course5Url || "course5.html";
 
     var notes = document.getElementById("notes");
     notes.innerHTML = "";

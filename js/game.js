@@ -14,6 +14,7 @@
   var cfg = window.GAME_CONFIG;
   var app = document.getElementById("app");
   var overlay = document.getElementById("reset-overlay");
+  var page = document.body.getAttribute("data-page") || "home";
   var tapCount = 0;
   var tapTimer = null;
 
@@ -64,30 +65,26 @@
 
   function addC5Tile(label, letter) {
     var list = getC5Tiles();
-    var exists = list.some(function (tile) { return tile.label === label; });
+    var exists = list.some(function (tile) { return String(tile.label) === String(label); });
     if (!exists) {
-      list.push({ label: label, letter: letter });
+      list.push({ label: String(label), letter: letter });
       saveJson(STORE_C5, list);
     }
     return list;
   }
 
+  function getOpened() {
+    var list = loadJson(STORE_OPENED, []);
+    return Array.isArray(list) ? list : [];
+  }
+
   function markOpened(slug) {
     if (!slug) return;
-    var list = loadJson(STORE_OPENED, []);
-    if (!Array.isArray(list)) list = [];
+    var list = getOpened();
     if (list.indexOf(slug) === -1) {
       list.push(slug);
       saveJson(STORE_OPENED, list);
     }
-  }
-
-  function pickLinkHtml(label) {
-    return (
-      '<a class="btn secondary pick-back" href="pick.html">' +
-        escapeHtml(label || cfg.ui.pickEntry) +
-      "</a>"
-    );
   }
 
   function bytesFromB64(b64) {
@@ -210,17 +207,14 @@
       .replace(/"/g, "&quot;");
   }
 
-  function headerHtml(group) {
-    var ev = cfg.event;
-    var groupPill = group
-      ? '<span class="pill">' + escapeHtml(group) + escapeHtml(cfg.ui.groupLabel) + "</span>"
+  function topHtml(group, title) {
+    var groupText = group
+      ? '<p class="group">' + escapeHtml(group) + escapeHtml(cfg.ui.groupLabel) + "</p>"
       : "";
     return (
-      '<header class="brand">' +
-        '<p class="kicker">' + escapeHtml(ev.festival) + "<br>" + escapeHtml(ev.session) + "</p>" +
-        "<h1>" + escapeHtml(ev.title) + "</h1>" +
-        '<p class="sub">' + escapeHtml(ev.subtitle) + " · " + escapeHtml(ev.story) + "</p>" +
-        '<div class="badge-row">' + groupPill + "</div>" +
+      '<header class="top">' +
+        "<h1>" + escapeHtml(title || cfg.event.title) + "</h1>" +
+        groupText +
       "</header>"
     );
   }
@@ -233,21 +227,22 @@
     );
   }
 
-  function sackSvg() {
-    return (
-      '<svg class="sack-art" viewBox="0 0 84 84" aria-hidden="true">' +
-        '<ellipse cx="42" cy="70" rx="26" ry="8" fill="#c4922a" opacity=".35"/>' +
-        '<path d="M24 30c0-8 8-14 18-14s18 6 18 14v28c0 8-8 14-18 14s-18-6-18-14V30z" fill="#c47a32"/>' +
-        '<path d="M28 28c4-10 24-10 28 0" fill="none" stroke="#8a4a18" stroke-width="3"/>' +
-        '<path d="M30 22c2-8 8-12 12-12s10 4 12 12" fill="#e0b84a"/>' +
-        '<circle cx="42" cy="46" r="7" fill="#f4e2b8"/>' +
-      "</svg>"
-    );
+  function homeLinkHtml() {
+    return '<a class="btn secondary" href="./">' + escapeHtml(cfg.ui.homeLink) + "</a>";
   }
 
   function render(html) {
     app.innerHTML = html + footerHtml();
     bindStaffTap();
+  }
+
+  function slotsHtml(total, got) {
+    var html = '<div class="slots" aria-hidden="true">';
+    for (var i = 0; i < total; i++) {
+      html += '<div class="slot' + (i < got ? " got" : "") + '"></div>';
+    }
+    html += "</div>";
+    return html;
   }
 
   function renderPickGroup(pendingSlug) {
@@ -256,13 +251,11 @@
       buttons += '<button type="button" data-group="' + i + '">' + i + "</button>";
     }
     render(
-      headerHtml(null) +
-      '<section class="card">' +
-        sackSvg() +
+      topHtml(null, cfg.event.festival) +
+      '<section class="panel">' +
         "<h2>" + escapeHtml(cfg.ui.pickGroupTitle) + "</h2>" +
         '<p class="lead">' + escapeHtml(cfg.ui.pickGroupHint) + "</p>" +
         '<div class="group-grid">' + buttons + "</div>" +
-        pickLinkHtml() +
       "</section>"
     );
     app.querySelectorAll("[data-group]").forEach(function (btn) {
@@ -273,64 +266,113 @@
     });
   }
 
-  function slotsHtml(total, got, mark) {
-    var html = '<div class="slots">';
-    for (var i = 0; i < total; i++) {
-      html += '<div class="slot' + (i < got ? " got" : "") + '">' + (i < got ? mark : "") + "</div>";
-    }
-    html += "</div>";
-    return html;
-  }
-
   function renderHome(group) {
-    var clues = getClues();
-    var tiles = getC5Tiles();
     render(
-      headerHtml(group) +
-      '<section class="card">' +
-        sackSvg() +
-        "<h2>" + escapeHtml(group) + escapeHtml(cfg.ui.groupLabel) + "</h2>" +
+      topHtml(group, cfg.event.title) +
+      '<section class="panel">' +
+        "<h2>" + escapeHtml(cfg.ui.homeChoose) + "</h2>" +
         '<p class="lead">' + escapeHtml(cfg.ui.homeScanHint) + "</p>" +
-        '<div class="home-stats">' +
-          '<div class="stat">' + escapeHtml(cfg.course4.courseLabel) + " · " +
-            escapeHtml(cfg.course4.progressLabel) + " " + clues.length + "/" + cfg.clueCount +
-            slotsHtml(cfg.clueCount, clues.length, "✓") +
-          "</div>" +
-          '<div class="stat">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-            escapeHtml(cfg.course5.progressLabel) + " " + tiles.length + "/" + cfg.c5Count +
-            slotsHtml(cfg.c5Count, tiles.length, "✓") +
-          "</div>" +
+        '<div class="stack">' +
+          '<a class="choice" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
+            "<strong>" + escapeHtml(cfg.ui.course4Entry) + "</strong>" +
+            "<span>" + escapeHtml(cfg.course4.intro) + "</span>" +
+          "</a>" +
+          '<a class="choice" href="' + escapeHtml(cfg.ui.course5Path) + '">' +
+            "<strong>" + escapeHtml(cfg.ui.course5Entry) + "</strong>" +
+            "<span>" + escapeHtml(cfg.course5.intro) + "</span>" +
+          "</a>" +
         "</div>" +
-        pickLinkHtml() +
       "</section>"
     );
   }
 
   function renderUnknown(group) {
     render(
-      headerHtml(group) +
-      '<section class="card">' +
+      topHtml(group, cfg.event.title) +
+      '<section class="panel">' +
         "<h2>" + escapeHtml(cfg.ui.unknownQr) + "</h2>" +
-        pickLinkHtml(cfg.ui.pickBack) +
+        homeLinkHtml() +
       "</section>"
     );
   }
 
-  function renderC4Clue(group, spot) {
-    var clues = addClue(spot.id);
+  function c4ClueButtons(selectedSlug) {
+    var opened = getOpened();
+    return (cfg.c4Menu || []).map(function (item) {
+      var seen = opened.indexOf(item.slug) !== -1;
+      var on = selectedSlug && item.slug === selectedSlug;
+      return (
+        '<button type="button" class="' + (on ? "on " : "") + (seen ? "seen" : "") +
+          '" data-c4="' + escapeHtml(item.slug) + '">' +
+          escapeHtml(cfg.ui.pickClue) + " " + item.n +
+        "</button>"
+      );
+    }).join("");
+  }
+
+  function bindC4Buttons() {
+    app.querySelectorAll("[data-c4]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.location.href = cfg.ui.course4Path + "?q=" + encodeURIComponent(btn.getAttribute("data-c4"));
+      });
+    });
+  }
+
+  function renderC4Home(group, selectedSlug) {
+    var clues = getClues();
+    var solved = localStorage.getItem(STORE_C4_SOLVED) === "1";
+    var answerBody;
+    if (solved) {
+      answerBody = '<p class="msg ok">' + escapeHtml(cfg.course4.success) + "</p>";
+    } else {
+      answerBody =
+        '<p class="lead">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
+        '<form id="answer-form">' +
+          '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
+            escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off">' +
+          '<button class="btn" type="submit">' + escapeHtml(cfg.course4.answerSubmit) + "</button>" +
+        "</form>" +
+        '<p class="msg" id="answer-msg" hidden></p>';
+    }
     render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course4.courseLabel) + " · " +
-          escapeHtml(cfg.course4.title) + "</p>" +
-        '<p class="brother">' + escapeHtml(spot.n) + "</p>" +
-        '<p class="quote">' + escapeHtml(spot.l) + "</p>" +
-        '<p class="progress">' + escapeHtml(cfg.course4.progressLabel) + " " +
+      topHtml(group, cfg.course4.courseLabel + " · " + cfg.course4.title) +
+      '<section class="panel">' +
+        "<h2>" + escapeHtml(cfg.course4.title) + "</h2>" +
+        '<p class="lead">' + escapeHtml(cfg.course4.intro) + "</p>" +
+        '<p class="note">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
+        '<p class="meta">' + escapeHtml(cfg.course4.progressLabel) + " " +
           clues.length + "/" + cfg.clueCount + "</p>" +
-        slotsHtml(cfg.clueCount, clues.length, "✓") +
-        pickLinkHtml(cfg.ui.pickBack) +
+        slotsHtml(cfg.clueCount, clues.length) +
+        '<div class="clue-grid">' + c4ClueButtons(selectedSlug) + "</div>" +
+        '<div class="section-gap">' +
+          "<h2>" + escapeHtml(cfg.course4.answerTitle) + "</h2>" +
+          answerBody +
+        "</div>" +
+        homeLinkHtml() +
       "</section>"
     );
+    bindC4Buttons();
+    bindC4Answer(group);
+  }
+
+  function renderC4Clue(group, spot, slug) {
+    var clues = addClue(spot.id);
+    render(
+      topHtml(group, cfg.course4.courseLabel + " · " + cfg.course4.title) +
+      '<section class="panel">' +
+        '<p class="note">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
+        '<div class="clue-grid">' + c4ClueButtons(slug) + "</div>" +
+        "<h2>" + escapeHtml(spot.n) + "</h2>" +
+        '<p class="quote">' + escapeHtml(spot.l) + "</p>" +
+        '<p class="meta">' + escapeHtml(cfg.course4.progressLabel) + " " +
+          clues.length + "/" + cfg.clueCount + "</p>" +
+        slotsHtml(cfg.clueCount, clues.length) +
+        '<a class="btn" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
+          escapeHtml(cfg.ui.course4Back) +
+        "</a>" +
+      "</section>"
+    );
+    bindC4Buttons();
   }
 
   function normalizeSack(value) {
@@ -349,32 +391,7 @@
     return sha256Hex(cfg.sackSalt + ":" + String(n)) === cfg.sackHash;
   }
 
-  function renderC4Answer(group) {
-    var solved = localStorage.getItem(STORE_C4_SOLVED) === "1";
-    var body;
-    if (solved) {
-      body =
-        '<p class="msg ok">' + escapeHtml(cfg.course4.alreadySolved) + "</p>";
-    } else {
-      body =
-        '<p class="lead">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
-        '<form id="answer-form">' +
-          '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
-            escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off">' +
-          '<button class="btn" type="submit">' + escapeHtml(cfg.course4.answerSubmit) + "</button>" +
-        "</form>" +
-        '<p class="msg" id="answer-msg" hidden></p>';
-    }
-    render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course4.courseLabel) + " · " +
-          escapeHtml(cfg.course4.title) + "</p>" +
-        "<h2>" + escapeHtml(cfg.course4.answerTitle) + "</h2>" +
-        body +
-        pickLinkHtml(cfg.ui.pickBack) +
-      "</section>"
-    );
+  function bindC4Answer(group) {
     var form = $("answer-form");
     if (!form) return;
     var waitUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
@@ -401,10 +418,7 @@
       if (ok) {
         localStorage.setItem(STORE_C4_SOLVED, "1");
         localStorage.removeItem(STORE_C4_WAIT);
-        msg.className = "msg ok";
-        msg.textContent = cfg.course4.success;
-        form.hidden = true;
-        msg.parentNode.classList.add("celebrate");
+        renderC4Home(group, null);
       } else {
         localStorage.setItem(
           STORE_C4_WAIT,
@@ -417,29 +431,84 @@
     });
   }
 
-  function renderC5(group, spot) {
-    var tiles = addC5Tile(spot.label, spot.letter);
-    var media = "";
-    if (spot.img) {
-      media = '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">';
-    } else {
-      media = '<p class="quote">' + escapeHtml(spot.text) + "</p>";
+  function c5NumberRow(selected) {
+    var opened = getOpened();
+    return (cfg.c5Menu || []).map(function (item) {
+      var seen = opened.indexOf(item.slug) !== -1;
+      var on = selected && String(item.n) === String(selected);
+      return (
+        '<button type="button" class="' + (on ? "on " : "") + (seen ? "seen" : "") +
+          '" data-c5="' + escapeHtml(item.slug) + '">' + item.n + "</button>"
+      );
+    }).join("");
+  }
+
+  function bindC5Numbers() {
+    app.querySelectorAll("[data-c5]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        window.location.href = cfg.ui.course5Path + "?q=" + encodeURIComponent(btn.getAttribute("data-c5"));
+      });
+    });
+  }
+
+  function c5ItemHtml(spot) {
+    if (!spot) {
+      return '<p class="lead">' + escapeHtml(cfg.course5.emptyHint) + "</p>";
     }
+    var media = spot.img
+      ? '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">'
+      : '<p class="quote">' + escapeHtml(spot.text) + "</p>";
+    return (
+      media +
+      '<p class="letter-label">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
+      '<p class="letter">' + escapeHtml(spot.letter) + "</p>" +
+      '<p class="note">' + escapeHtml(cfg.course5.judgeHint) + "</p>"
+    );
+  }
+
+  function c5AnswerHtml() {
+    var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
+    if (solved) {
+      return '<p class="msg ok">' + escapeHtml(cfg.course5.success) + "</p>";
+    }
+    var tiles = getC5Tiles();
+    var tileHtml = tiles.map(function (tile, idx) {
+      return '<button type="button" class="tile" data-tile="' + idx + '">' +
+        escapeHtml(tile.letter) + "</button>";
+    }).join("");
+    return (
+      '<p class="lead">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
+      '<p class="letter-label">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
+      '<div class="tile-row" id="tile-row">' + tileHtml + "</div>" +
+      '<form id="word-form">' +
+        '<input id="word-input" type="text" maxlength="20" placeholder="' +
+          escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off">' +
+        '<button class="btn" type="submit">' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
+      "</form>" +
+      '<button type="button" class="text-btn" id="tile-clear">' +
+        escapeHtml(cfg.course5.tilesClear) +
+      "</button>" +
+      '<p class="msg" id="word-msg" hidden></p>'
+    );
+  }
+
+  function renderC5Page(group, spot) {
+    if (spot) addC5Tile(spot.label, spot.letter);
     render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-          escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>표식 " + escapeHtml(spot.label) + "</h2>" +
-        media +
-        '<p class="lead">' + escapeHtml(cfg.course5.judgeHint) + "</p>" +
-        '<p class="letter-label">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
-        '<p class="letter">' + escapeHtml(spot.letter) + "</p>" +
-        '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
-          tiles.length + "/" + cfg.c5Count + "</p>" +
-        pickLinkHtml(cfg.ui.pickBack) +
+      topHtml(group, cfg.course5.courseLabel + " · " + cfg.course5.title) +
+      '<div class="num-grid">' + c5NumberRow(spot ? spot.label : null) + "</div>" +
+      '<section class="panel">' +
+        "<h2>" + escapeHtml(cfg.course5.title) + "</h2>" +
+        c5ItemHtml(spot) +
+        '<div class="section-gap">' +
+          "<h2>" + escapeHtml(cfg.course5.answerTitle) + "</h2>" +
+          c5AnswerHtml() +
+        "</div>" +
+        homeLinkHtml() +
       "</section>"
     );
+    bindC5Numbers();
+    bindC5Answer(group, spot);
   }
 
   function normalizeWord(value) {
@@ -452,43 +521,11 @@
     return sha256Hex(cfg.wordSalt + ":" + normalized) === cfg.wordHash;
   }
 
-  function renderC5Answer(group) {
-    var solved = localStorage.getItem(STORE_C5_SOLVED) === "1";
-    var tiles = getC5Tiles();
-    var tileHtml = tiles.map(function (tile, idx) {
-      return '<button type="button" class="tile" data-tile="' + idx + '">' +
-        escapeHtml(tile.letter) + "</button>";
-    }).join("");
-    var body;
-    if (solved) {
-      body =
-        '<div class="celebrate"><div class="burst">✦</div>' +
-        '<p class="msg ok">' + escapeHtml(cfg.course5.success) + "</p></div>";
-    } else {
-      body =
-        '<p class="lead">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
-        '<p class="letter-label">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
-        '<div class="tile-row" id="tile-row">' + tileHtml + "</div>" +
-        '<form id="word-form">' +
-          '<input id="word-input" type="text" maxlength="20" placeholder="' +
-            escapeHtml(cfg.course5.answerPlaceholder) + '" autocomplete="off">' +
-          '<button class="btn" type="submit">' + escapeHtml(cfg.course5.answerSubmit) + "</button>" +
-        "</form>" +
-        '<p class="msg" id="word-msg" hidden></p>';
-    }
-    render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-          escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>" + escapeHtml(cfg.course5.answerTitle) + "</h2>" +
-        body +
-        pickLinkHtml(cfg.ui.pickBack) +
-      "</section>"
-    );
+  function bindC5Answer(group, spot) {
     var form = $("word-form");
     if (!form) return;
     var input = $("word-input");
+    var tiles = getC5Tiles();
     var waitUntil = parseInt(localStorage.getItem(STORE_C5_WAIT) || "0", 10);
     if (waitUntil > Date.now()) {
       form.hidden = true;
@@ -505,6 +542,15 @@
         btn.classList.add("used");
       });
     });
+    var clearBtn = $("tile-clear");
+    if (clearBtn) {
+      clearBtn.addEventListener("click", function () {
+        input.value = "";
+        app.querySelectorAll("[data-tile]").forEach(function (btn) {
+          btn.classList.remove("used");
+        });
+      });
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var msg = $("word-msg");
@@ -519,7 +565,7 @@
       if (checkWord(input.value)) {
         localStorage.setItem(STORE_C5_SOLVED, "1");
         localStorage.removeItem(STORE_C5_WAIT);
-        renderC5Answer(group);
+        renderC5Page(group, spot);
       } else {
         localStorage.setItem(
           STORE_C5_WAIT,
@@ -532,40 +578,69 @@
     });
   }
 
+  function go(path) {
+    window.location.replace(path);
+  }
+
   function route(slug) {
     var group = getGroup();
     if (!group) {
       renderPickGroup(slug);
       return;
     }
-    if (!slug) {
-      renderHome(group);
-      return;
-    }
-    var spot = readSpot(slug);
-    if (!spot) {
+
+    var spot = slug ? readSpot(slug) : null;
+    if (slug && !spot) {
       renderUnknown(group);
       return;
     }
-    markOpened(slug);
-    if (spot.k === "start") {
+    if (spot) markOpened(slug);
+
+    if (spot && spot.k === "start") {
+      if (page !== "home") {
+        go("./");
+        return;
+      }
       renderHome(group);
       return;
     }
-    if (spot.k === "c4c") {
-      renderC4Clue(group, spot);
+
+    if (page === "c4" || (spot && (spot.k === "c4c" || spot.k === "c4a"))) {
+      if (spot && (spot.k === "c5" || spot.k === "c5a")) {
+        go(cfg.ui.course5Path + (slug ? "?q=" + encodeURIComponent(slug) : ""));
+        return;
+      }
+      if (page !== "c4" && spot && (spot.k === "c4c" || spot.k === "c4a")) {
+        go(cfg.ui.course4Path + "?q=" + encodeURIComponent(slug));
+        return;
+      }
+      if (spot && spot.k === "c4c") {
+        renderC4Clue(group, spot, slug);
+        return;
+      }
+      renderC4Home(group, null);
       return;
     }
-    if (spot.k === "c4a") {
-      renderC4Answer(group);
+
+    if (page === "c5" || (spot && (spot.k === "c5" || spot.k === "c5a"))) {
+      if (spot && (spot.k === "c4c" || spot.k === "c4a")) {
+        go(cfg.ui.course4Path + "?q=" + encodeURIComponent(slug));
+        return;
+      }
+      if (page !== "c5") {
+        go(cfg.ui.course5Path + (slug ? "?q=" + encodeURIComponent(slug) : ""));
+        return;
+      }
+      if (spot && spot.k === "c5") {
+        renderC5Page(group, spot);
+        return;
+      }
+      renderC5Page(group, null);
       return;
     }
-    if (spot.k === "c5") {
-      renderC5(group, spot);
-      return;
-    }
-    if (spot.k === "c5a") {
-      renderC5Answer(group);
+
+    if (!slug) {
+      renderHome(group);
       return;
     }
     renderUnknown(group);
@@ -639,7 +714,7 @@
     return;
   }
 
-  document.title = cfg.event.title;
+  if (page === "home") document.title = cfg.event.title;
   initOverlay();
   route(querySlug());
 })();

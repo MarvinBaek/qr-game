@@ -40,76 +40,76 @@ window.PRINT_DATA = {
       "slug": "9pmhzicv8sgyco"
     },
     {
-      "admin": "K",
-      "course": "코스 5 · K",
-      "url": "https://marvinbaek.github.io/qr-game/?q=px4pzhtemw612j",
-      "slug": "px4pzhtemw612j"
-    },
-    {
-      "admin": "H",
-      "course": "코스 5 · H",
-      "url": "https://marvinbaek.github.io/qr-game/?q=pamj0v3y07d0w0",
-      "slug": "pamj0v3y07d0w0"
-    },
-    {
-      "admin": "I",
-      "course": "코스 5 · I",
-      "url": "https://marvinbaek.github.io/qr-game/?q=d18j8u6tq1fgqt",
-      "slug": "d18j8u6tq1fgqt"
-    },
-    {
-      "admin": "G",
-      "course": "코스 5 · G",
-      "url": "https://marvinbaek.github.io/qr-game/?q=v8dr1xq8n1bwsu",
-      "slug": "v8dr1xq8n1bwsu"
-    },
-    {
-      "admin": "C",
-      "course": "코스 5 · C",
-      "url": "https://marvinbaek.github.io/qr-game/?q=7z0iahacna4mts",
-      "slug": "7z0iahacna4mts"
-    },
-    {
-      "admin": "L",
-      "course": "코스 5 · L",
-      "url": "https://marvinbaek.github.io/qr-game/?q=7rhtst5gja3l12",
-      "slug": "7rhtst5gja3l12"
-    },
-    {
-      "admin": "B",
-      "course": "코스 5 · B",
-      "url": "https://marvinbaek.github.io/qr-game/?q=vpb404dv6yddrg",
-      "slug": "vpb404dv6yddrg"
-    },
-    {
-      "admin": "E",
-      "course": "코스 5 · E",
+      "admin": "1",
+      "course": "코스 5 · 1",
       "url": "https://marvinbaek.github.io/qr-game/?q=z45h4q46j7fbzu",
       "slug": "z45h4q46j7fbzu"
     },
     {
-      "admin": "F",
-      "course": "코스 5 · F",
-      "url": "https://marvinbaek.github.io/qr-game/?q=5ip39ibdb1vzho",
-      "slug": "5ip39ibdb1vzho"
-    },
-    {
-      "admin": "J",
-      "course": "코스 5 · J",
+      "admin": "2",
+      "course": "코스 5 · 2",
       "url": "https://marvinbaek.github.io/qr-game/?q=m0jcwd1ag02dv8",
       "slug": "m0jcwd1ag02dv8"
     },
     {
-      "admin": "A",
-      "course": "코스 5 · A",
+      "admin": "3",
+      "course": "코스 5 · 3",
+      "url": "https://marvinbaek.github.io/qr-game/?q=8g8dm1cfgjco8h",
+      "slug": "8g8dm1cfgjco8h"
+    },
+    {
+      "admin": "4",
+      "course": "코스 5 · 4",
+      "url": "https://marvinbaek.github.io/qr-game/?q=px4pzhtemw612j",
+      "slug": "px4pzhtemw612j"
+    },
+    {
+      "admin": "5",
+      "course": "코스 5 · 5",
+      "url": "https://marvinbaek.github.io/qr-game/?q=v8dr1xq8n1bwsu",
+      "slug": "v8dr1xq8n1bwsu"
+    },
+    {
+      "admin": "6",
+      "course": "코스 5 · 6",
+      "url": "https://marvinbaek.github.io/qr-game/?q=pamj0v3y07d0w0",
+      "slug": "pamj0v3y07d0w0"
+    },
+    {
+      "admin": "7",
+      "course": "코스 5 · 7",
       "url": "https://marvinbaek.github.io/qr-game/?q=eec3vuejapacuw",
       "slug": "eec3vuejapacuw"
     },
     {
-      "admin": "D",
-      "course": "코스 5 · D",
-      "url": "https://marvinbaek.github.io/qr-game/?q=8g8dm1cfgjco8h",
-      "slug": "8g8dm1cfgjco8h"
+      "admin": "8",
+      "course": "코스 5 · 8",
+      "url": "https://marvinbaek.github.io/qr-game/?q=5ip39ibdb1vzho",
+      "slug": "5ip39ibdb1vzho"
+    },
+    {
+      "admin": "9",
+      "course": "코스 5 · 9",
+      "url": "https://marvinbaek.github.io/qr-game/?q=vpb404dv6yddrg",
+      "slug": "vpb404dv6yddrg"
+    },
+    {
+      "admin": "10",
+      "course": "코스 5 · 10",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7z0iahacna4mts",
+      "slug": "7z0iahacna4mts"
+    },
+    {
+      "admin": "11",
+      "course": "코스 5 · 11",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7rhtst5gja3l12",
+      "slug": "7rhtst5gja3l12"
+    },
+    {
+      "admin": "12",
+      "course": "코스 5 · 12",
+      "url": "https://marvinbaek.github.io/qr-game/?q=d18j8u6tq1fgqt",
+      "slug": "d18j8u6tq1fgqt"
     },
     {
       "admin": "5-답",

@@ -196,14 +196,11 @@ def ensure_slugs(game: dict, new_slugs: bool) -> dict:
                 }
             )
 
-    labels = [chr(ord("A") + i) for i in range(len(c5))]
-    have_labels = all(isinstance(item.get("label"), str) and item.get("label") for item in c5)
-    label_set = {item.get("label") for item in c5}
-    if (not have_labels) or label_set != set(labels) or new_slugs:
-        shuffled = labels[:]
-        secrets.SystemRandom().shuffle(shuffled)
-        for item, label in zip(c5, shuffled):
-            item["label"] = label
+    numbers = list(range(1, len(c5) + 1))
+    have_numbers = all(str(item.get("label", "")).isdigit() for item in c5)
+    label_set = {int(item["label"]) for item in c5} if have_numbers else set()
+    if (not have_numbers) or label_set != set(numbers) or new_slugs:
+        assign_c5_numbers(c5, game["course5"]["items"])
 
     pick = ensure_pick(stored.get("pick") if stored else None, c4_clues, c4_answer, c5, c5_answer, new_slugs)
 
@@ -223,6 +220,29 @@ def ensure_slugs(game: dict, new_slugs: bool) -> dict:
     return slugs
 
 
+def assign_c5_numbers(c5: list, specs: list) -> None:
+    numbers = list(range(1, len(c5) + 1))
+    real_story = [int(spec["n"]) for spec in specs if spec["role"] == "real"]
+    rng = secrets.SystemRandom()
+    chosen = None
+    for _ in range(400):
+        shuffled = numbers[:]
+        rng.shuffle(shuffled)
+        mapping = {int(item["n"]): num for item, num in zip(c5, shuffled)}
+        if any(mapping[n] == n for n in mapping):
+            continue
+        real_visible = [mapping[n] for n in real_story]
+        if real_visible == sorted(real_visible):
+            continue
+        chosen = shuffled
+        break
+    if chosen is None:
+        chosen = numbers[:]
+        rng.shuffle(chosen)
+    for item, num in zip(c5, chosen):
+        item["label"] = num
+
+
 def ensure_pick(stored_pick, c4_clues, c4_answer, c5, c5_answer, new_slugs: bool) -> dict:
     clue_by_id = {item["id"]: item for item in c4_clues}
     c5_by_slug = {item["slug"]: item for item in c5}
@@ -234,8 +254,12 @@ def ensure_pick(stored_pick, c4_clues, c4_answer, c5, c5_answer, new_slugs: bool
         c5_pick = pick.get("c5")
         if pick.get("c4answer") != c4_answer or pick.get("c5answer") != c5_answer:
             return False
-        c5_pick_labels = [item.get("label") for item in (pick.get("c5") or [])]
-        if sorted(c5_pick_labels) != sorted(item.get("label") for item in c5):
+        try:
+            c5_pick_labels = [int(item.get("n") or item.get("label") or 0) for item in (pick.get("c5") or [])]
+            stored_labels = [int(item.get("label")) for item in c5]
+        except (TypeError, ValueError):
+            return False
+        if sorted(c5_pick_labels) != sorted(stored_labels):
             return False
         if not isinstance(clues, list) or len(clues) != len(c4_clues):
             return False
@@ -251,12 +275,17 @@ def ensure_pick(stored_pick, c4_clues, c4_answer, c5, c5_answer, new_slugs: bool
         if seen_ids != set(clue_by_id):
             return False
         seen_slugs = set()
-        labels_in_order = sorted(item.get("label") for item in c5)
+        labels_in_order = sorted(int(item.get("label")) for item in c5)
         for i, item in enumerate(c5_pick):
             slug = item.get("slug")
-            if item.get("label") != labels_in_order[i] or slug not in c5_by_slug:
+            try:
+                visible = int(item.get("n") or item.get("label") or 0)
+                mapped = int(c5_by_slug[slug].get("label"))
+            except (TypeError, ValueError, KeyError):
                 return False
-            if c5_by_slug[slug].get("label") != item.get("label"):
+            if visible != labels_in_order[i] or slug not in c5_by_slug:
+                return False
+            if mapped != visible:
                 return False
             seen_slugs.add(slug)
         return seen_slugs == set(c5_by_slug)
@@ -272,8 +301,8 @@ def ensure_pick(stored_pick, c4_clues, c4_answer, c5, c5_answer, new_slugs: bool
         "c4answer": c4_answer,
         "c5answer": c5_answer,
         "c5": [
-            {"label": item["label"], "slug": item["slug"]}
-            for item in sorted(c5, key=lambda row: row["label"])
+            {"n": int(item["label"]), "slug": item["slug"]}
+            for item in sorted(c5, key=lambda row: int(row["label"]))
         ],
     }
 
@@ -310,7 +339,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
             item["slug"],
             {
                 "k": "c5",
-                "label": item["label"],
+                "label": str(item["label"]),
                 "letter": spec["letter"],
                 "text": spec.get("text") or "",
                 "img": spec.get("image") or "",
@@ -365,9 +394,12 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "waitSeconds": int(game["course5"].get("waitSeconds") or 20),
             "alreadySolved": game["course5"]["alreadySolved"],
             "tilesHint": game["course5"]["tilesHint"],
+            "tilesClear": game["course5"]["tilesClear"],
+            "emptyHint": game["course5"]["emptyHint"],
         },
         "spots": spots,
-        "pickPath": "pick.html",
+        "c4Menu": [{"n": item["n"], "slug": item["slug"]} for item in slugs["pick"]["c4clues"]],
+        "c5Menu": [{"n": int(item["n"]), "slug": item["slug"]} for item in slugs["pick"]["c5"]],
     }
     write_js(
         PLAYER_CONFIG_PATH,
@@ -402,10 +434,10 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "slug": slugs["c4answer"],
         }
     )
-    for item in slugs["c5"]:
+    for item in sorted(slugs["c5"], key=lambda row: int(row["label"])):
         print_qrs.append(
             {
-                "admin": item["label"],
+                "admin": str(item["label"]),
                 "course": f"코스 5 · {item['label']}",
                 "url": join_url(base, item["slug"]),
                 "slug": item["slug"],
@@ -463,7 +495,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "detail": f"정답 {answer}번 자루. 성공 문구에 금고 번호를 넣지 않습니다.",
         }
     )
-    for item in slugs["c5"]:
+    for item in sorted(slugs["c5"], key=lambda row: int(row["label"])):
         spec = c5_by_n[int(item["n"])]
         kind = "진짜" if spec["role"] == "real" else "가짜"
         shown = spec["text"] if spec.get("text") else "사진"
@@ -472,9 +504,9 @@ def build_outputs(game: dict, slugs: dict) -> None:
             detail += f" · {spec['why']}"
         staff_rows.append(
             {
-                "admin": item["label"],
+                "admin": str(item["label"]),
                 "course": "코스 5",
-                "kind": f"표식 {item['label']} · 이야기 {spec['n']} · {kind}",
+                "kind": f"번호 {item['label']} · 이야기 {spec['n']} · {kind}",
                 "place": "E 구역 벽면",
                 "url": join_url(base, item["slug"]),
                 "detail": detail,
@@ -523,10 +555,10 @@ def build_outputs(game: dict, slugs: dict) -> None:
         pick_rows.append(
             {
                 "course": "코스 5",
-                "number": item["label"],
+                "number": str(item["n"]),
                 "kind": f"이야기 {spec['n']} · {kind}",
                 "detail": f"{shown} · 글자 {spec['letter']} · {spec['verse']}",
-                "admin": src["label"],
+                "admin": str(src["label"]),
             }
         )
 
@@ -536,7 +568,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
         {
             "c4clues": [{"n": item["n"], "slug": item["slug"]} for item in pick["c4clues"]],
             "c4answer": pick["c4answer"],
-            "c5": [{"label": item["label"], "slug": item["slug"]} for item in pick["c5"]],
+            "c5": [{"n": int(item["n"]), "slug": item["slug"]} for item in pick["c5"]],
             "c5answer": pick["c5answer"],
         },
         "Generated by scripts/generate.py — number picker slug map only, no answers.",
@@ -555,20 +587,22 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "clues": game["course4"]["clues"],
             "rows": staff_rows,
             "pickRows": pick_rows,
-            "pickUrl": join_url(base, None) + "pick.html",
+            "pickUrl": join_url(base, None),
+            "course4Url": join_url(base, None) + "course4.html",
+            "course5Url": join_url(base, None) + "course5.html",
             "baseUrl": base,
         },
         "Generated by scripts/generate.py — staff answers. Do not link from player pages.",
     )
 
     card_c5 = []
-    for item in slugs["c5"]:
+    for item in sorted(slugs["c5"], key=lambda row: int(row["label"])):
         spec = c5_by_n[int(item["n"])]
         shown = spec["text"] if spec.get("text") else "사진 카드"
         card_c5.append(
             {
-                "admin": item["label"],
-                "label": item["label"],
+                "admin": str(item["label"]),
+                "label": str(item["label"]),
                 "n": spec["n"],
                 "letter": spec["letter"],
                 "text": shown,
