@@ -21,7 +21,8 @@ window.STAFF_DATA = {
     "course4Solve": "잇사갈 → 4·5·6, 시므온(짝수)·레위(4보다 큼) → 6번 자루. 정답 6.",
     "course4Next": "정답 화면에는 금고 비밀번호를 넣지 않습니다. 줄 세우기(나→바→라→마→가→다, 뒷면 3 7 4 1 2 6) 후 37+41+26=104.",
     "course5Place": "코스 5 QR 16장은 겉모습이 같고, 아주 작은 관리 코드로만 구분합니다. 진짜 4장·가짜 12장.",
-    "resetHow": "플레이 화면 맨 아래 작은 표시를 다섯 번 누르면 초기화 창이 열립니다."
+    "resetHow": "플레이 화면 맨 아래 작은 표시를 다섯 번 누르면 초기화 창이 열립니다.",
+    "pickHow": "QR을 아직 인쇄하지 않았으면 pick.html에서 번호로 같은 화면을 열 수 있습니다. 코스 5 번호와 진짜·가짜 대응은 아래 번호 고르기 표에 있습니다."
   },
   "clues": [
     {
@@ -249,5 +250,169 @@ window.STAFF_DATA = {
       "detail": "가짜예요! 다른 곳을 찾아보세요"
     }
   ],
+  "pickRows": [
+    {
+      "course": "코스 4",
+      "number": "단서 1",
+      "kind": "단서 · 르우벤",
+      "detail": "르우벤: “1번에 없어”",
+      "admin": "4-1"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 2",
+      "kind": "단서 · 유다",
+      "detail": "유다: “8번에 없어”",
+      "admin": "4-4"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 3",
+      "kind": "단서 · 시므온",
+      "detail": "시므온: “짝수”",
+      "admin": "4-2"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 4",
+      "kind": "단서 · 납달리",
+      "detail": "납달리: “2번”",
+      "admin": "4-6"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 5",
+      "kind": "단서 · 잇사갈",
+      "detail": "잇사갈: “3을 곱하면 10보다 크고 20보다 작아”",
+      "admin": "4-5"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 6",
+      "kind": "단서 · 레위",
+      "detail": "레위: “4보다 커”",
+      "admin": "4-3"
+    },
+    {
+      "course": "코스 4",
+      "number": "정답 입력",
+      "kind": "자루 번호 입력",
+      "detail": "정답 6번 자루",
+      "admin": "4-답"
+    },
+    {
+      "course": "코스 5",
+      "number": "1",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-11"
+    },
+    {
+      "course": "코스 5",
+      "number": "2",
+      "kind": "진짜 · 조각 3",
+      "detail": "조각: 장",
+      "admin": "5-02"
+    },
+    {
+      "course": "코스 5",
+      "number": "3",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-06"
+    },
+    {
+      "course": "코스 5",
+      "number": "4",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-10"
+    },
+    {
+      "course": "코스 5",
+      "number": "5",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-05"
+    },
+    {
+      "course": "코스 5",
+      "number": "6",
+      "kind": "진짜 · 조각 4",
+      "detail": "조각: 7절",
+      "admin": "5-04"
+    },
+    {
+      "course": "코스 5",
+      "number": "7",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-07"
+    },
+    {
+      "course": "코스 5",
+      "number": "8",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-01"
+    },
+    {
+      "course": "코스 5",
+      "number": "9",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-15"
+    },
+    {
+      "course": "코스 5",
+      "number": "10",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-08"
+    },
+    {
+      "course": "코스 5",
+      "number": "11",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-13"
+    },
+    {
+      "course": "코스 5",
+      "number": "12",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-16"
+    },
+    {
+      "course": "코스 5",
+      "number": "13",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-03"
+    },
+    {
+      "course": "코스 5",
+      "number": "14",
+      "kind": "진짜 · 조각 2",
+      "detail": "조각: 1",
+      "admin": "5-09"
+    },
+    {
+      "course": "코스 5",
+      "number": "15",
+      "kind": "가짜",
+      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "admin": "5-14"
+    },
+    {
+      "course": "코스 5",
+      "number": "16",
+      "kind": "진짜 · 조각 1",
+      "detail": "조각: 에베소서",
+      "admin": "5-12"
+    }
+  ],
+  "pickUrl": "https://marvinbaek.github.io/qr-game/pick.html",
   "baseUrl": "https://marvinbaek.github.io/qr-game/"
 };

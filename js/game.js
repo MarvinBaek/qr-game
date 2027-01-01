@@ -5,6 +5,7 @@
   var STORE_C4 = "qrGame.c4.clues";
   var STORE_C4_SOLVED = "qrGame.c4.solved";
   var STORE_C5 = "qrGame.c5.frags";
+  var STORE_OPENED = "qrGame.opened";
   var TAP_NEED = 5;
 
   var cfg = window.GAME_CONFIG;
@@ -66,6 +67,24 @@
       saveJson(STORE_C5, list);
     }
     return list;
+  }
+
+  function markOpened(slug) {
+    if (!slug) return;
+    var list = loadJson(STORE_OPENED, []);
+    if (!Array.isArray(list)) list = [];
+    if (list.indexOf(slug) === -1) {
+      list.push(slug);
+      saveJson(STORE_OPENED, list);
+    }
+  }
+
+  function pickLinkHtml(label) {
+    return (
+      '<a class="btn secondary pick-back" href="pick.html">' +
+        escapeHtml(label || cfg.ui.pickEntry) +
+      "</a>"
+    );
   }
 
   function bytesFromB64(b64) {
@@ -240,6 +259,7 @@
         "<h2>" + escapeHtml(cfg.ui.pickGroupTitle) + "</h2>" +
         '<p class="lead">' + escapeHtml(cfg.ui.pickGroupHint) + "</p>" +
         '<div class="group-grid">' + buttons + "</div>" +
+        pickLinkHtml() +
       "</section>"
     );
     app.querySelectorAll("[data-group]").forEach(function (btn) {
@@ -290,6 +310,7 @@
           "</div>" +
         "</div>" +
         extra +
+        pickLinkHtml() +
       "</section>"
     );
   }
@@ -299,6 +320,7 @@
       headerHtml(group) +
       '<section class="card">' +
         "<h2>" + escapeHtml(cfg.ui.unknownQr) + "</h2>" +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
   }
@@ -314,6 +336,7 @@
         '<p class="quote">“' + escapeHtml(spot.l) + "”</p>" +
         '<p class="progress">' + escapeHtml(cfg.course4.progressLabel) + " " +
           clues.length + "/" + cfg.clueCount + "</p>" +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
   }
@@ -357,6 +380,7 @@
           escapeHtml(cfg.course4.title) + "</p>" +
         "<h2>" + escapeHtml(cfg.course4.answerTitle) + "</h2>" +
         body +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
     var form = $("answer-form");
@@ -387,6 +411,7 @@
         '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
           escapeHtml(cfg.course5.title) + "</p>" +
         "<h2>" + escapeHtml(cfg.course5.fake) + "</h2>" +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
   }
@@ -412,6 +437,7 @@
         '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
           got.length + "/" + cfg.fragmentCount + "</p>" +
         fragSlotsHtml(got) +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
   }
@@ -431,6 +457,7 @@
         '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
           got.length + "/" + cfg.fragmentCount + "</p>" +
         fragSlotsHtml(got) +
+        pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
   }
@@ -454,6 +481,7 @@
       renderUnknown(group);
       return;
     }
+    markOpened(slug);
     if (spot.k === "start") {
       renderHome(group);
       return;
@@ -516,6 +544,7 @@
     localStorage.removeItem(STORE_C4);
     localStorage.removeItem(STORE_C4_SOLVED);
     localStorage.removeItem(STORE_C5);
+    localStorage.removeItem(STORE_OPENED);
     closeReset();
     renderPickGroup(querySlug());
   }
