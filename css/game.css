@@ -343,3 +343,80 @@ input[type="number"] {
   margin: 0 auto 8px;
   display: block;
 }
+
+.pick-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.pick-grid.c4 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.pick-grid.c5 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.pick-btn {
+  appearance: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  color: #fff;
+  background: linear-gradient(180deg, #b42323, var(--blood-dark));
+  border-radius: 16px;
+  min-height: var(--tap);
+  box-shadow: 0 4px 0 #4e0c0c;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 6px;
+}
+
+.pick-btn.wide {
+  grid-column: 1 / -1;
+}
+
+.pick-btn.compact {
+  min-height: 64px;
+  font-size: 24px;
+}
+
+.pick-btn.opened {
+  background: linear-gradient(180deg, #8a6230, #5c3d18);
+  box-shadow: 0 4px 0 #3a260e;
+}
+
+.pick-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #4e0c0c;
+}
+
+.pick-num { font-size: 20px; }
+.pick-btn.compact .pick-num { font-size: 24px; }
+
+.pick-mark {
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.9;
+}
+
+.pick-gap { margin-top: 18px; }
+
+.pick-home,
+.pick-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin-top: 14px;
+}
+
+a.btn.secondary {
+  background: linear-gradient(180deg, #8a6230, #5c3d18);
+  box-shadow: 0 4px 0 #3a260e;
+  color: #fff;
+}

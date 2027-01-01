@@ -20,6 +20,7 @@
     document.getElementById("code-value").textContent = data.fullCode;
     document.getElementById("frag-value").textContent = data.fragments.join(" / ");
     document.getElementById("base-value").textContent = data.baseUrl;
+    document.getElementById("pick-url").textContent = data.pickUrl || "pick.html";
 
     var notes = document.getElementById("notes");
     notes.innerHTML = "";
@@ -32,6 +33,19 @@
 
     var tbody = document.getElementById("qr-body");
     tbody.innerHTML = "";
+    var pickBody = document.getElementById("pick-body");
+    pickBody.innerHTML = "";
+    (data.pickRows || []).forEach(function (row) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        "<td>" + row.course + "</td>" +
+        "<td>" + row.number + "</td>" +
+        "<td>" + row.kind + "</td>" +
+        "<td>" + row.detail + "</td>" +
+        "<td>" + row.admin + "</td>";
+      pickBody.appendChild(tr);
+    });
+
     data.rows.forEach(function (row) {
       var tr = document.createElement("tr");
       tr.innerHTML =
