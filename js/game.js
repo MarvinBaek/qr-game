@@ -214,7 +214,12 @@
     return (
       '<header class="top">' +
         "<h1>" + escapeHtml(title || cfg.event.title) + "</h1>" +
-        groupText +
+        '<div class="top-actions">' +
+          groupText +
+          '<button type="button" class="restart" id="restart-btn">' +
+            escapeHtml(cfg.ui.restart) +
+          "</button>" +
+        "</div>" +
       "</header>"
     );
   }
@@ -234,6 +239,24 @@
   function render(html) {
     app.innerHTML = html + footerHtml();
     bindStaffTap();
+    bindRestart();
+  }
+
+  function clearProgress() {
+    localStorage.removeItem(STORE_GROUP);
+    localStorage.removeItem(STORE_C4);
+    localStorage.removeItem(STORE_C4_SOLVED);
+    localStorage.removeItem(STORE_C5);
+    localStorage.removeItem(STORE_C4_WAIT);
+    localStorage.removeItem(STORE_C5_WAIT);
+    localStorage.removeItem(STORE_C5_SOLVED);
+    localStorage.removeItem(STORE_OPENED);
+  }
+
+  function bindRestart() {
+    var btn = $("restart-btn");
+    if (!btn) return;
+    btn.addEventListener("click", openStartOver);
   }
 
   function slotsHtml(total, got) {
@@ -254,7 +277,7 @@
       topHtml(null, cfg.event.festival) +
       '<section class="panel">' +
         "<h2>" + escapeHtml(cfg.ui.pickGroupTitle) + "</h2>" +
-        '<p class="lead">' + escapeHtml(cfg.ui.pickGroupHint) + "</p>" +
+        '<p class="hint">' + escapeHtml(cfg.ui.pickGroupHint) + "</p>" +
         '<div class="group-grid">' + buttons + "</div>" +
       "</section>"
     );
@@ -271,7 +294,7 @@
       topHtml(group, cfg.event.title) +
       '<section class="panel">' +
         "<h2>" + escapeHtml(cfg.ui.homeChoose) + "</h2>" +
-        '<p class="lead">' + escapeHtml(cfg.ui.homeScanHint) + "</p>" +
+        '<p class="hint">' + escapeHtml(cfg.ui.homeScanHint) + "</p>" +
         '<div class="stack">' +
           '<a class="choice" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
             "<strong>" + escapeHtml(cfg.ui.course4Entry) + "</strong>" +
@@ -318,15 +341,56 @@
     });
   }
 
-  function renderC4Home(group, selectedSlug) {
+  function clueNumber(slug, spot) {
+    var menu = cfg.c4Menu || [];
+    for (var i = 0; i < menu.length; i++) {
+      if (menu[i].slug === slug) return menu[i].n;
+    }
+    var match = String((spot && spot.n) || "").match(/(\d+)/);
+    return match ? match[1] : "";
+  }
+
+  function renderC4Home(group) {
     var clues = getClues();
+    render(
+      topHtml(group, cfg.course4.courseLabel) +
+      '<section class="panel">' +
+        "<h2>" + escapeHtml(cfg.course4.title) + "</h2>" +
+        '<p class="hint">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
+        '<p class="label">' + escapeHtml(cfg.course4.progressLabel) + " " +
+          clues.length + " / " + cfg.clueCount + "</p>" +
+        '<div class="clue-grid">' + c4ClueButtons(null) + "</div>" +
+        '<a class="btn" href="' + escapeHtml(cfg.ui.course4Path) + "?q=" +
+          encodeURIComponent(cfg.c4Answer) + '">정답 입력</a>' +
+      "</section>"
+    );
+    bindC4Buttons();
+  }
+
+  function renderC4Clue(group, spot, slug) {
+    addClue(spot.id);
+    var num = clueNumber(slug, spot);
+    render(
+      topHtml(group, cfg.course4.courseLabel) +
+      '<section class="panel">' +
+        '<p class="label">단서 ' + escapeHtml(num) + " / " + cfg.clueCount + "</p>" +
+        '<p class="hero">' + escapeHtml(spot.l) + "</p>" +
+        '<p class="hint">단서 4장을 모아 자루를 찾으세요.</p>' +
+        '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
+          escapeHtml(cfg.ui.course4Back) +
+        "</a>" +
+      "</section>"
+    );
+  }
+
+  function renderC4Answer(group) {
     var solved = localStorage.getItem(STORE_C4_SOLVED) === "1";
-    var answerBody;
+    var body;
     if (solved) {
-      answerBody = '<p class="msg ok">' + escapeHtml(cfg.course4.success) + "</p>";
+      body = '<p class="msg ok">' + escapeHtml(cfg.course4.success) + "</p>";
     } else {
-      answerBody =
-        '<p class="lead">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
+      body =
+        '<p class="hint">' + escapeHtml(cfg.course4.answerHint) + "</p>" +
         '<form id="answer-form">' +
           '<input id="sack-input" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="3" placeholder="' +
             escapeHtml(cfg.course4.answerPlaceholder) + '" autocomplete="off">' +
@@ -335,44 +399,17 @@
         '<p class="msg" id="answer-msg" hidden></p>';
     }
     render(
-      topHtml(group, cfg.course4.courseLabel + " · " + cfg.course4.title) +
+      topHtml(group, cfg.course4.courseLabel) +
       '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.course4.title) + "</h2>" +
-        '<p class="lead">' + escapeHtml(cfg.course4.intro) + "</p>" +
-        '<p class="note">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
-        '<p class="meta">' + escapeHtml(cfg.course4.progressLabel) + " " +
-          clues.length + "/" + cfg.clueCount + "</p>" +
-        slotsHtml(cfg.clueCount, clues.length) +
-        '<div class="clue-grid">' + c4ClueButtons(selectedSlug) + "</div>" +
-        '<div class="section-gap">' +
-          "<h2>" + escapeHtml(cfg.course4.answerTitle) + "</h2>" +
-          answerBody +
-        "</div>" +
-        homeLinkHtml() +
-      "</section>"
-    );
-    bindC4Buttons();
-    bindC4Answer(group);
-  }
-
-  function renderC4Clue(group, spot, slug) {
-    var clues = addClue(spot.id);
-    render(
-      topHtml(group, cfg.course4.courseLabel + " · " + cfg.course4.title) +
-      '<section class="panel">' +
-        '<p class="note">' + escapeHtml(cfg.ui.pickTempNote) + "</p>" +
-        '<div class="clue-grid">' + c4ClueButtons(slug) + "</div>" +
-        "<h2>" + escapeHtml(spot.n) + "</h2>" +
-        '<p class="quote">' + escapeHtml(spot.l) + "</p>" +
-        '<p class="meta">' + escapeHtml(cfg.course4.progressLabel) + " " +
-          clues.length + "/" + cfg.clueCount + "</p>" +
-        slotsHtml(cfg.clueCount, clues.length) +
-        '<a class="btn" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
+        '<p class="label">코스 4 정답</p>' +
+        '<p class="hero">' + escapeHtml(cfg.course4.answerTitle) + "</p>" +
+        body +
+        '<a class="btn secondary" href="' + escapeHtml(cfg.ui.course4Path) + '">' +
           escapeHtml(cfg.ui.course4Back) +
         "</a>" +
       "</section>"
     );
-    bindC4Buttons();
+    bindC4Answer(group);
   }
 
   function normalizeSack(value) {
@@ -418,7 +455,7 @@
       if (ok) {
         localStorage.setItem(STORE_C4_SOLVED, "1");
         localStorage.removeItem(STORE_C4_WAIT);
-        renderC4Home(group, null);
+        renderC4Answer(group);
       } else {
         localStorage.setItem(
           STORE_C4_WAIT,
@@ -453,16 +490,18 @@
 
   function c5ItemHtml(spot) {
     if (!spot) {
-      return '<p class="lead">' + escapeHtml(cfg.course5.emptyHint) + "</p>";
+      return '<p class="hint">' + escapeHtml(cfg.course5.emptyHint) + "</p>";
     }
+    var kind = spot.img ? "번 사진" : "번 문장";
     var media = spot.img
       ? '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">'
-      : '<p class="quote">' + escapeHtml(spot.text) + "</p>";
+      : '<p class="hero">' + escapeHtml(spot.text) + "</p>";
     return (
+      '<p class="label">' + escapeHtml(spot.label) + kind + "</p>" +
       media +
-      '<p class="letter-label">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
-      '<p class="letter">' + escapeHtml(spot.letter) + "</p>" +
-      '<p class="note">' + escapeHtml(cfg.course5.judgeHint) + "</p>"
+      '<div class="letter-tile">' + escapeHtml(spot.letter) + "</div>" +
+      '<p class="caption">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
+      '<p class="hint">본문 카드와 비교하세요.</p>'
     );
   }
 
@@ -477,8 +516,8 @@
         escapeHtml(tile.letter) + "</button>";
     }).join("");
     return (
-      '<p class="lead">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
-      '<p class="letter-label">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
+      '<p class="hint">' + escapeHtml(cfg.course5.answerHint) + "</p>" +
+      '<p class="caption">' + escapeHtml(cfg.course5.tilesHint) + "</p>" +
       '<div class="tile-row" id="tile-row">' + tileHtml + "</div>" +
       '<form id="word-form">' +
         '<input id="word-input" type="text" maxlength="20" placeholder="' +
@@ -495,16 +534,15 @@
   function renderC5Page(group, spot) {
     if (spot) addC5Tile(spot.label, spot.letter);
     render(
-      topHtml(group, cfg.course5.courseLabel + " · " + cfg.course5.title) +
+      topHtml(group, cfg.course5.courseLabel) +
       '<div class="num-grid">' + c5NumberRow(spot ? spot.label : null) + "</div>" +
       '<section class="panel">' +
-        "<h2>" + escapeHtml(cfg.course5.title) + "</h2>" +
         c5ItemHtml(spot) +
-        '<div class="section-gap">' +
-          "<h2>" + escapeHtml(cfg.course5.answerTitle) + "</h2>" +
+        '<div class="answer-block" id="c5-answer">' +
+          '<p class="label">코스 5 정답</p>' +
+          '<p class="hero">' + escapeHtml(cfg.course5.answerTitle) + "</p>" +
           c5AnswerHtml() +
         "</div>" +
-        homeLinkHtml() +
       "</section>"
     );
     bindC5Numbers();
@@ -618,7 +656,11 @@
         renderC4Clue(group, spot, slug);
         return;
       }
-      renderC4Home(group, null);
+      if (spot && spot.k === "c4a") {
+        renderC4Answer(group);
+        return;
+      }
+      renderC4Home(group);
       return;
     }
 
@@ -681,16 +723,24 @@
       msg.textContent = cfg.ui.resetWrong;
       return;
     }
-    localStorage.removeItem(STORE_GROUP);
-    localStorage.removeItem(STORE_C4);
-    localStorage.removeItem(STORE_C4_SOLVED);
-    localStorage.removeItem(STORE_C5);
-    localStorage.removeItem(STORE_C4_WAIT);
-    localStorage.removeItem(STORE_C5_WAIT);
-    localStorage.removeItem(STORE_C5_SOLVED);
-    localStorage.removeItem(STORE_OPENED);
+    clearProgress();
     closeReset();
-    renderPickGroup(querySlug());
+    window.location.href = "./";
+  }
+
+  function openStartOver() {
+    var box = $("start-overlay");
+    if (box) box.hidden = false;
+  }
+
+  function closeStartOver() {
+    var box = $("start-overlay");
+    if (box) box.hidden = true;
+  }
+
+  function confirmStartOver() {
+    clearProgress();
+    window.location.href = "./";
   }
 
   function initOverlay() {
@@ -706,6 +756,17 @@
     });
     overlay.addEventListener("click", function (ev) {
       if (ev.target === overlay) closeReset();
+    });
+
+    var startOverlay = $("start-overlay");
+    if (!startOverlay) return;
+    $("start-title").textContent = cfg.ui.restartAsk;
+    $("start-cancel").textContent = cfg.ui.restartCancel;
+    $("start-confirm").textContent = cfg.ui.restartConfirm;
+    $("start-cancel").addEventListener("click", closeStartOver);
+    $("start-confirm").addEventListener("click", confirmStartOver);
+    startOverlay.addEventListener("click", function (ev) {
+      if (ev.target === startOverlay) closeStartOver();
     });
   }
 

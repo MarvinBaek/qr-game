@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f6f3ee">
+  <meta name="theme-color" content="#ffffff">
   <meta name="robots" content="noindex">
   <title>코스 5 · 진짜를 찾아라</title>
   <link rel="stylesheet" href="css/game.css">
@@ -11,6 +11,15 @@
 </head>
 <body data-page="c5">
   <div class="wrap" id="app"></div>
+  <div class="overlay" id="start-overlay" hidden>
+    <div class="sheet">
+      <h3 id="start-title">처음으로 돌아갈까요? 이 휴대폰의 진행 기록이 지워집니다.</h3>
+      <div class="sheet-actions">
+        <button class="btn secondary" type="button" id="start-cancel">취소</button>
+        <button class="btn" type="button" id="start-confirm">처음으로</button>
+      </div>
+    </div>
+  </div>
   <div class="overlay" id="reset-overlay" hidden>
     <form class="sheet" id="reset-form">
       <h3 id="reset-title">진행자 초기화</h3>
