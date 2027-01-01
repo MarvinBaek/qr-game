@@ -40,16 +40,16 @@
   var fronts = data.c5cards.map(function (card) {
     return (
       '<article class="card front-same">' +
-        '<div class="who">QR ' + card.n + "</div>" +
+        '<div class="who">표식 ' + card.label + "</div>" +
         '<div class="line">진짜를 찾아라</div>' +
-        '<div class="tiny">코스 5 · ' + card.admin + "</div>" +
+        '<div class="tiny">코스 5</div>' +
       "</article>"
     );
   });
 
   page(
     "<h2>코스 5 · 예비 카드 앞면</h2>" +
-    "<p>앞면에는 QR 번호만 있습니다. 학생이 본문 카드와 비교해 진짜·가짜를 판단합니다.</p>" +
+    "<p>앞면에는 표식만 있습니다. 학생이 본문 카드와 비교해 진짜 글자를 고릅니다.</p>" +
     '<div class="grid">' + fronts.slice(0, 6).join("") + "</div>"
   );
   page(
@@ -63,7 +63,7 @@
       : '<div class="line">' + card.text + "</div>";
     return (
       '<article class="card staff-back">' +
-        '<div class="who">QR ' + card.n + " · 글자 " + card.letter + "</div>" +
+        '<div class="who">표식 ' + card.label + " · 글자 " + card.letter + "</div>" +
         media +
         '<div class="tiny">학생에게 보여 줄 내용 · 진짜/가짜는 말하지 마세요</div>' +
       "</article>"
@@ -72,8 +72,8 @@
 
   page(
     "<h2>코스 5 · 예비 카드 내용</h2>" +
-    "<p>통신이 안 되면 해당 번호 카드의 문장 또는 사진과 글자를 보여 주세요. 진짜 글자를 번호 순서대로 모으면 <strong>" +
-      data.course5.fullCode + "</strong> 입니다. 판정은 진행자 정답지를 보세요.</p>" +
+    "<p>통신이 안 되면 해당 표식 카드의 문장 또는 사진과 글자를 보여 주세요. 진짜 글자를 이야기 순서대로 이어 단어를 말하게 합니다. 정답은 진행자 정답지를 보세요.</p>" +
+    '<div class="answer-box">코스 5 정답 입력 카드 · 학생이 단어를 말하면 진행자가 확인합니다. 오답이면 20초 대기.</div>' +
     '<div class="grid">' + backs + "</div>"
   );
 })();
