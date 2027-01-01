@@ -211,15 +211,19 @@
     return '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>';
   }
 
-  function topHtml(group, place, backHref) {
-    var left = backHref
-      ? '<a class="place" href="' + backHref + '">지도</a>'
-      : '<span class="place">' + escapeHtml(place || "보물 지도") + "</span>";
-    if (backHref) left = '<a class="place" href="' + backHref + '">' + escapeHtml(place || "지도") + "</a>";
+  function iconBack() {
+    return '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M14.8 5.2 8 12l6.8 6.8 1.5-1.5L11 12l5.3-5.3z"/></svg>';
+  }
+
+  function topHtml(group, back) {
+    var left = back
+      ? '<a class="back-btn" href="' + escapeHtml(back.href) + '" aria-label="' + escapeHtml(back.label) + '로 돌아가기">' +
+          iconBack() + "<span>" + escapeHtml(back.label) + "</span></a>"
+      : '<span class="place">보물 지도</span>';
     var groupText = group ? '<p class="group">' + escapeHtml(group) + "조</p>" : "";
     return (
       '<header class="top">' + left +
-        '<div style="display:flex;align-items:center;gap:8px">' + groupText +
+        '<div class="top-actions">' + groupText +
           '<button type="button" class="icon-btn" id="restart-btn" aria-label="처음으로">' + iconRestart() + "</button>" +
         "</div>" +
       "</header>"
@@ -304,22 +308,33 @@
     return (cfg.c5Menu || []).length === cfg.c5Count && c5Missing().length === 0;
   }
 
+  function wantsGroupPick() {
+    return new URLSearchParams(window.location.search).get("choose") === "1";
+  }
+
   function renderPickGroup(pendingSlug) {
+    var current = getGroup();
     var pins = "";
     for (var i = 1; i <= 12; i++) {
-      pins += '<button type="button" class="pin" data-group="' + i + '"><span class="medal">' + i + "</span><span>" + i + "조</span></button>";
+      var on = current && String(i) === String(current);
+      pins += '<button type="button" class="pin' + (on ? " on" : "") + '" data-group="' + i + '"' +
+        (on ? ' aria-current="true"' : "") + '><span class="medal">' + i + "</span><span>" + i + "조</span></button>";
     }
     render(
-      topHtml(null, "보물 지도") +
+      topHtml(null) +
       '<section class="scroll">' + scrollArt() +
         '<h2 class="display">요셉의 보물 지도</h2>' +
-        '<p class="hint">우리 조 번호를 골라 주세요</p>' +
+        '<p class="hint">' + (current ? "조를 다시 골라도 찾은 기록은 그대로입니다" : "우리 조 번호를 골라 주세요") + "</p>" +
       "</section>" +
       '<div class="pins">' + pins + "</div>"
     );
     app.querySelectorAll("[data-group]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setGroup(btn.getAttribute("data-group"));
+        if (wantsGroupPick() && !pendingSlug) {
+          window.location.replace("./");
+          return;
+        }
         route(pendingSlug);
       });
     });
@@ -329,7 +344,7 @@
     var c4 = getClues().length;
     var c5 = (cfg.c5Menu || []).filter(function (item) { return getOpened().indexOf(item.slug) !== -1; }).length;
     render(
-      topHtml(group, "보물 지도") +
+      topHtml(group, { href: "./?choose=1", label: "조" }) +
       '<section class="map-stage">' + mapArt() +
         '<a class="landmark c5" href="course5.html"><strong>고센 땅</strong><span>진짜를 찾아라</span><i class="stamp">' + c5 + "/12</i></a>" +
         '<a class="landmark c4" href="course4.html"><strong>곡식 창고</strong><span>베냐민의 자루</span><i class="stamp">' + c4 + "/4</i></a>" +
@@ -339,7 +354,7 @@
 
   function renderUnknown(group) {
     render(
-      topHtml(group, "보물 지도") +
+      topHtml(group, { href: "./", label: "지도" }) +
       '<section class="card"><p class="hero">이 표식은 지도에 없어요</p><a class="btn" href="./">지도로</a></section>'
     );
   }
@@ -353,7 +368,7 @@
     }).join("");
     var ready = c4Ready();
     render(
-      topHtml(group, "지도", "./") +
+      topHtml(group, { href: "./", label: "지도" }) +
       '<section class="mission"><p class="label">코스 4 · 곡식 창고</p><p class="hero" style="font-size:22px">단서 네 장을 모아 베냐민의 자루를 찾으세요.</p></section>' +
       '<div class="slot-grid c4">' + slots + "</div>" +
       '<p class="note">지금은 번호로 열고, 나중에 QR로 대체됩니다.</p>' +
@@ -373,7 +388,7 @@
     var found = cfg.c5Count - c5Missing().length;
     var ready = c5Ready();
     render(
-      topHtml(group, "지도", "./") +
+      topHtml(group, { href: "./", label: "지도" }) +
       '<section class="mission"><p class="label">코스 5 · 고센 땅</p><p class="hero" style="font-size:22px">번호 열두 개를 열어 진짜 글자를 고르세요.</p></section>' +
       '<div class="slot-grid c5">' + slots + "</div>" +
       '<p class="note">지금은 번호로 열고, 나중에 QR로 대체됩니다.</p>' +
@@ -395,7 +410,7 @@
     var num = "";
     (cfg.c4Menu || []).forEach(function (item) { if (item.slug === slug) num = item.n; });
     render(
-      topHtml(group, "창고", "course4.html") +
+      topHtml(group, { href: "course4.html", label: "창고" }) +
       '<article class="card reveal">' +
         (first ? '<div class="found">찾았다!</div>' : "") +
         '<p class="label">단서 ' + escapeHtml(num) + " / 4</p>" +
@@ -411,7 +426,7 @@
       ? '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">'
       : '<p class="hero">' + escapeHtml(spot.text) + "</p>";
     render(
-      topHtml(group, "고센", "course5.html") +
+      topHtml(group, { href: "course5.html", label: "고센" }) +
       '<article class="card reveal">' +
         (first ? '<div class="found">찾았다!</div>' : "") +
         '<p class="label">' + escapeHtml(spot.label) + "번</p>" +
@@ -455,7 +470,7 @@
       }
       body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="label">은잔이 든 자루</p><div class="sack-grid">' + sacks + '</div><button class="btn" type="button" id="sack-confirm">이 자루로 확인</button><p class="msg" id="answer-msg" hidden></p>';
     }
-    render(topHtml(group, "창고", "course4.html") + '<section class="vault-panel">' + body + "</section>");
+    render(topHtml(group, { href: "course4.html", label: "창고" }) + '<section class="vault-panel">' + body + "</section>");
     if (solved || !c4Ready()) return;
     if (left > 0) {
       tickWait(STORE_C4_WAIT, function () { renderC4Answer(group); });
@@ -509,7 +524,7 @@
       }).join("");
       body = '<div class="chest-wrap">' + chestArt(false) + '</div><p class="label">모은 글자를 순서대로 누르세요</p><div class="tile-row">' + tiles + '</div><input id="word-input" type="text" maxlength="20" placeholder="단어" autocomplete="off"><button class="btn" type="button" id="word-confirm">확인</button><button type="button" class="text-btn" id="tile-clear">지우기</button><p class="msg" id="word-msg" hidden></p>';
     }
-    render(topHtml(group, "고센", "course5.html") + '<section class="vault-panel">' + body + "</section>");
+    render(topHtml(group, { href: "course5.html", label: "고센" }) + '<section class="vault-panel">' + body + "</section>");
     if (solved || !c5Ready()) return;
     if (left > 0) {
       tickWait(STORE_C5_WAIT, function () { renderC5Answer(group); });
@@ -558,7 +573,7 @@
 
   function route(slug) {
     var group = getGroup();
-    if (!group) {
+    if (!group || (page === "home" && wantsGroupPick() && !slug)) {
       renderPickGroup(slug);
       return;
     }
