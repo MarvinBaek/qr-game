@@ -52,71 +52,8 @@ window.CARDS_DATA = {
   },
   "c5cards": [
     {
-      "admin": "K",
-      "label": "K",
-      "n": 1,
-      "letter": "사",
-      "text": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다",
-      "image": "",
-      "role": "진짜"
-    },
-    {
-      "admin": "H",
-      "label": "H",
-      "n": 2,
-      "letter": "목",
-      "text": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다",
-      "image": "",
-      "role": "가짜"
-    },
-    {
-      "admin": "I",
-      "label": "I",
-      "n": 3,
-      "letter": "랑",
-      "text": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다",
-      "image": "",
-      "role": "진짜"
-    },
-    {
-      "admin": "G",
-      "label": "G",
-      "n": 4,
-      "letter": "의",
-      "text": "애굽 사람은 목축하는 사람을 가증히 여겼다",
-      "image": "",
-      "role": "진짜"
-    },
-    {
-      "admin": "C",
-      "label": "C",
-      "n": 5,
-      "letter": "궁",
-      "text": "사진 카드",
-      "image": "img/c5-5.jpg",
-      "role": "가짜"
-    },
-    {
-      "admin": "L",
-      "label": "L",
-      "n": 6,
-      "letter": "금",
-      "text": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다",
-      "image": "",
-      "role": "가짜"
-    },
-    {
-      "admin": "B",
-      "label": "B",
-      "n": 7,
-      "letter": "예",
-      "text": "야곱은 바로를 축복했다",
-      "image": "",
-      "role": "진짜"
-    },
-    {
-      "admin": "E",
-      "label": "E",
+      "admin": "1",
+      "label": "1",
       "n": 8,
       "letter": "백",
       "text": "야곱은 바로에게 자기 나이를 100세라고 말했다",
@@ -124,17 +61,8 @@ window.CARDS_DATA = {
       "role": "가짜"
     },
     {
-      "admin": "F",
-      "label": "F",
-      "n": 9,
-      "letter": "수",
-      "text": "야곱이 말한 나그네 길의 세월은 130년이다",
-      "image": "",
-      "role": "진짜"
-    },
-    {
-      "admin": "J",
-      "label": "J",
+      "admin": "2",
+      "label": "2",
       "n": 10,
       "letter": "물",
       "text": "사진 카드",
@@ -142,8 +70,44 @@ window.CARDS_DATA = {
       "role": "가짜"
     },
     {
-      "admin": "A",
-      "label": "A",
+      "admin": "3",
+      "label": "3",
+      "n": 12,
+      "letter": "님",
+      "text": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다",
+      "image": "",
+      "role": "진짜"
+    },
+    {
+      "admin": "4",
+      "label": "4",
+      "n": 1,
+      "letter": "사",
+      "text": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다",
+      "image": "",
+      "role": "진짜"
+    },
+    {
+      "admin": "5",
+      "label": "5",
+      "n": 4,
+      "letter": "의",
+      "text": "애굽 사람은 목축하는 사람을 가증히 여겼다",
+      "image": "",
+      "role": "진짜"
+    },
+    {
+      "admin": "6",
+      "label": "6",
+      "n": 2,
+      "letter": "목",
+      "text": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다",
+      "image": "",
+      "role": "가짜"
+    },
+    {
+      "admin": "7",
+      "label": "7",
       "n": 11,
       "letter": "신",
       "text": "요셉은 형들에게 애굽 사람처럼 살라고 했다",
@@ -151,11 +115,47 @@ window.CARDS_DATA = {
       "role": "가짜"
     },
     {
-      "admin": "D",
-      "label": "D",
-      "n": 12,
-      "letter": "님",
-      "text": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다",
+      "admin": "8",
+      "label": "8",
+      "n": 9,
+      "letter": "수",
+      "text": "야곱이 말한 나그네 길의 세월은 130년이다",
+      "image": "",
+      "role": "진짜"
+    },
+    {
+      "admin": "9",
+      "label": "9",
+      "n": 7,
+      "letter": "예",
+      "text": "야곱은 바로를 축복했다",
+      "image": "",
+      "role": "진짜"
+    },
+    {
+      "admin": "10",
+      "label": "10",
+      "n": 5,
+      "letter": "궁",
+      "text": "사진 카드",
+      "image": "img/c5-5.jpg",
+      "role": "가짜"
+    },
+    {
+      "admin": "11",
+      "label": "11",
+      "n": 6,
+      "letter": "금",
+      "text": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다",
+      "image": "",
+      "role": "가짜"
+    },
+    {
+      "admin": "12",
+      "label": "12",
+      "n": 3,
+      "letter": "랑",
+      "text": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다",
       "image": "",
       "role": "진짜"
     }

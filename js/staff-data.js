@@ -19,13 +19,13 @@ window.STAFF_DATA = {
     "님"
   ],
   "notes": {
-    "course4Clues": "단서 QR 4장: 홀수 아님 → 8번 아님 → 2번 아님 → 3의 배수. 정답 6번 자루. 오답이면 20초 대기.",
+    "course4Clues": "코스 4는 course4.html에서만 진행합니다. 단서 QR 4장: 홀수 아님 → 8번 아님 → 2번 아님 → 3의 배수. 정답 6번 자루. 오답이면 20초 대기.",
     "course4Next": "정답 화면에는 금고 비밀번호를 넣지 않습니다. 줄 세우기(나→바→라→마→가→다, 뒷면 3 7 4 1 2 6) 후 37+41+26=104.",
-    "course5Judge": "코스 5 표식 12개(A~L, 이야기 순서와 무관). 화면에는 문장 또는 사진과 글자만 보입니다. 진짜 이야기 순서: 46:28 사, 46:29 랑, 46:34 의, 47:7·10 예, 47:9 수, 47:12 님 = 사랑의예수님.",
+    "course5Judge": "코스 5는 course5.html에서만 진행합니다. 학생에게 보이는 번호 1~12는 이야기 순서와 다르게 섞여 있습니다. 화면에는 문장 또는 사진과 글자만 보입니다. 진짜 이야기 순서: 46:28 사, 46:29 랑, 46:34 의, 47:7·10 예, 47:9 수, 47:12 님 = 사랑의예수님.",
     "course5Photo": "사진 표식에는 사진만 보여 주고, 'AI 합성 사진' 표시는 화면에 넣지 않습니다.",
-    "course5Answer": "코스 5 정답 입력 화면의 정답은 사랑의예수님입니다. 띄어쓰기는 무시합니다. 오답이면 20초 대기.",
+    "course5Answer": "코스 5 정답은 같은 코스 5 화면 아래에서 입력합니다. 정답은 사랑의예수님입니다. 띄어쓰기는 무시합니다. 오답이면 20초 대기.",
     "resetHow": "플레이 화면 맨 아래 작은 표시를 다섯 번 누르면 초기화 창이 열립니다.",
-    "pickHow": "지금은 번호로 열고, 나중에 QR로 대체됩니다. 코스 5 버튼은 이야기 번호가 아니라 섞인 표식 A~L입니다."
+    "pickHow": "지금은 번호로 열고, 나중에 QR로 대체됩니다. 코스 4 번호와 코스 5 번호는 서로 다른 화면에 있습니다. 코스 5 번호 1~12는 이야기 번호가 아닙니다. 대응은 아래 표에만 있습니다."
   },
   "clues": [
     {
@@ -99,100 +99,100 @@ window.STAFF_DATA = {
       "detail": "정답 6번 자루. 성공 문구에 금고 번호를 넣지 않습니다."
     },
     {
-      "admin": "K",
+      "admin": "1",
       "course": "코스 5",
-      "kind": "표식 K · 이야기 1 · 진짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=px4pzhtemw612j",
-      "detail": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다 · 글자 사 · 46:28"
-    },
-    {
-      "admin": "H",
-      "course": "코스 5",
-      "kind": "표식 H · 이야기 2 · 가짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=pamj0v3y07d0w0",
-      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목 · 46:29 · 수레를 타고 고센으로 올라가 맞음"
-    },
-    {
-      "admin": "I",
-      "course": "코스 5",
-      "kind": "표식 I · 이야기 3 · 진짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=d18j8u6tq1fgqt",
-      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑 · 46:29"
-    },
-    {
-      "admin": "G",
-      "course": "코스 5",
-      "kind": "표식 G · 이야기 4 · 진짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=v8dr1xq8n1bwsu",
-      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의 · 46:34"
-    },
-    {
-      "admin": "C",
-      "course": "코스 5",
-      "kind": "표식 C · 이야기 5 · 가짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=7z0iahacna4mts",
-      "detail": "사진 · 글자 궁 · 47:27 · 고센 땅에 거함"
-    },
-    {
-      "admin": "L",
-      "course": "코스 5",
-      "kind": "표식 L · 이야기 6 · 가짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=7rhtst5gja3l12",
-      "detail": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다 · 글자 금 · 47:7 · 야곱이 바로에게 축복함"
-    },
-    {
-      "admin": "B",
-      "course": "코스 5",
-      "kind": "표식 B · 이야기 7 · 진짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=vpb404dv6yddrg",
-      "detail": "야곱은 바로를 축복했다 · 글자 예 · 47:7, 10"
-    },
-    {
-      "admin": "E",
-      "course": "코스 5",
-      "kind": "표식 E · 이야기 8 · 가짜",
+      "kind": "번호 1 · 이야기 8 · 가짜",
       "place": "E 구역 벽면",
       "url": "https://marvinbaek.github.io/qr-game/?q=z45h4q46j7fbzu",
       "detail": "야곱은 바로에게 자기 나이를 100세라고 말했다 · 글자 백 · 47:9 · 130년이라고 말함"
     },
     {
-      "admin": "F",
+      "admin": "2",
       "course": "코스 5",
-      "kind": "표식 F · 이야기 9 · 진짜",
-      "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=5ip39ibdb1vzho",
-      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수 · 47:9"
-    },
-    {
-      "admin": "J",
-      "course": "코스 5",
-      "kind": "표식 J · 이야기 10 · 가짜",
+      "kind": "번호 2 · 이야기 10 · 가짜",
       "place": "E 구역 벽면",
       "url": "https://marvinbaek.github.io/qr-game/?q=m0jcwd1ag02dv8",
       "detail": "사진 · 글자 물 · 47:6 · 애굽 땅의 좋은 곳"
     },
     {
-      "admin": "A",
+      "admin": "3",
       "course": "코스 5",
-      "kind": "표식 A · 이야기 11 · 가짜",
+      "kind": "번호 3 · 이야기 12 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=8g8dm1cfgjco8h",
+      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님 · 47:12"
+    },
+    {
+      "admin": "4",
+      "course": "코스 5",
+      "kind": "번호 4 · 이야기 1 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=px4pzhtemw612j",
+      "detail": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다 · 글자 사 · 46:28"
+    },
+    {
+      "admin": "5",
+      "course": "코스 5",
+      "kind": "번호 5 · 이야기 4 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=v8dr1xq8n1bwsu",
+      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의 · 46:34"
+    },
+    {
+      "admin": "6",
+      "course": "코스 5",
+      "kind": "번호 6 · 이야기 2 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=pamj0v3y07d0w0",
+      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목 · 46:29 · 수레를 타고 고센으로 올라가 맞음"
+    },
+    {
+      "admin": "7",
+      "course": "코스 5",
+      "kind": "번호 7 · 이야기 11 · 가짜",
       "place": "E 구역 벽면",
       "url": "https://marvinbaek.github.io/qr-game/?q=eec3vuejapacuw",
       "detail": "요셉은 형들에게 애굽 사람처럼 살라고 했다 · 글자 신 · 46:33~34 · 목자라고 말해 따로 살게 함"
     },
     {
-      "admin": "D",
+      "admin": "8",
       "course": "코스 5",
-      "kind": "표식 D · 이야기 12 · 진짜",
+      "kind": "번호 8 · 이야기 9 · 진짜",
       "place": "E 구역 벽면",
-      "url": "https://marvinbaek.github.io/qr-game/?q=8g8dm1cfgjco8h",
-      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님 · 47:12"
+      "url": "https://marvinbaek.github.io/qr-game/?q=5ip39ibdb1vzho",
+      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수 · 47:9"
+    },
+    {
+      "admin": "9",
+      "course": "코스 5",
+      "kind": "번호 9 · 이야기 7 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=vpb404dv6yddrg",
+      "detail": "야곱은 바로를 축복했다 · 글자 예 · 47:7, 10"
+    },
+    {
+      "admin": "10",
+      "course": "코스 5",
+      "kind": "번호 10 · 이야기 5 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7z0iahacna4mts",
+      "detail": "사진 · 글자 궁 · 47:27 · 고센 땅에 거함"
+    },
+    {
+      "admin": "11",
+      "course": "코스 5",
+      "kind": "번호 11 · 이야기 6 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7rhtst5gja3l12",
+      "detail": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다 · 글자 금 · 47:7 · 야곱이 바로에게 축복함"
+    },
+    {
+      "admin": "12",
+      "course": "코스 5",
+      "kind": "번호 12 · 이야기 3 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=d18j8u6tq1fgqt",
+      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑 · 46:29"
     },
     {
       "admin": "5-답",
@@ -241,89 +241,91 @@ window.STAFF_DATA = {
     },
     {
       "course": "코스 5",
-      "number": "A",
-      "kind": "이야기 11 · 가짜",
-      "detail": "요셉은 형들에게 애굽 사람처럼 살라고 했다 · 글자 신 · 46:33~34",
-      "admin": "A"
-    },
-    {
-      "course": "코스 5",
-      "number": "B",
-      "kind": "이야기 7 · 진짜",
-      "detail": "야곱은 바로를 축복했다 · 글자 예 · 47:7, 10",
-      "admin": "B"
-    },
-    {
-      "course": "코스 5",
-      "number": "C",
-      "kind": "이야기 5 · 가짜",
-      "detail": "사진 · 글자 궁 · 47:27",
-      "admin": "C"
-    },
-    {
-      "course": "코스 5",
-      "number": "D",
-      "kind": "이야기 12 · 진짜",
-      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님 · 47:12",
-      "admin": "D"
-    },
-    {
-      "course": "코스 5",
-      "number": "E",
+      "number": "1",
       "kind": "이야기 8 · 가짜",
       "detail": "야곱은 바로에게 자기 나이를 100세라고 말했다 · 글자 백 · 47:9",
-      "admin": "E"
+      "admin": "1"
     },
     {
       "course": "코스 5",
-      "number": "F",
-      "kind": "이야기 9 · 진짜",
-      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수 · 47:9",
-      "admin": "F"
-    },
-    {
-      "course": "코스 5",
-      "number": "G",
-      "kind": "이야기 4 · 진짜",
-      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의 · 46:34",
-      "admin": "G"
-    },
-    {
-      "course": "코스 5",
-      "number": "H",
-      "kind": "이야기 2 · 가짜",
-      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목 · 46:29",
-      "admin": "H"
-    },
-    {
-      "course": "코스 5",
-      "number": "I",
-      "kind": "이야기 3 · 진짜",
-      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑 · 46:29",
-      "admin": "I"
-    },
-    {
-      "course": "코스 5",
-      "number": "J",
+      "number": "2",
       "kind": "이야기 10 · 가짜",
       "detail": "사진 · 글자 물 · 47:6",
-      "admin": "J"
+      "admin": "2"
     },
     {
       "course": "코스 5",
-      "number": "K",
+      "number": "3",
+      "kind": "이야기 12 · 진짜",
+      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님 · 47:12",
+      "admin": "3"
+    },
+    {
+      "course": "코스 5",
+      "number": "4",
       "kind": "이야기 1 · 진짜",
       "detail": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다 · 글자 사 · 46:28",
-      "admin": "K"
+      "admin": "4"
     },
     {
       "course": "코스 5",
-      "number": "L",
+      "number": "5",
+      "kind": "이야기 4 · 진짜",
+      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의 · 46:34",
+      "admin": "5"
+    },
+    {
+      "course": "코스 5",
+      "number": "6",
+      "kind": "이야기 2 · 가짜",
+      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목 · 46:29",
+      "admin": "6"
+    },
+    {
+      "course": "코스 5",
+      "number": "7",
+      "kind": "이야기 11 · 가짜",
+      "detail": "요셉은 형들에게 애굽 사람처럼 살라고 했다 · 글자 신 · 46:33~34",
+      "admin": "7"
+    },
+    {
+      "course": "코스 5",
+      "number": "8",
+      "kind": "이야기 9 · 진짜",
+      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수 · 47:9",
+      "admin": "8"
+    },
+    {
+      "course": "코스 5",
+      "number": "9",
+      "kind": "이야기 7 · 진짜",
+      "detail": "야곱은 바로를 축복했다 · 글자 예 · 47:7, 10",
+      "admin": "9"
+    },
+    {
+      "course": "코스 5",
+      "number": "10",
+      "kind": "이야기 5 · 가짜",
+      "detail": "사진 · 글자 궁 · 47:27",
+      "admin": "10"
+    },
+    {
+      "course": "코스 5",
+      "number": "11",
       "kind": "이야기 6 · 가짜",
       "detail": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다 · 글자 금 · 47:7",
-      "admin": "L"
+      "admin": "11"
+    },
+    {
+      "course": "코스 5",
+      "number": "12",
+      "kind": "이야기 3 · 진짜",
+      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑 · 46:29",
+      "admin": "12"
     }
   ],
-  "pickUrl": "https://marvinbaek.github.io/qr-game/pick.html",
+  "pickUrl": "https://marvinbaek.github.io/qr-game/",
+  "course4Url": "https://marvinbaek.github.io/qr-game/course4.html",
+  "course5Url": "https://marvinbaek.github.io/qr-game/course5.html",
   "baseUrl": "https://marvinbaek.github.io/qr-game/"
 };
