@@ -4,7 +4,8 @@
   var STORE_GROUP = "qrGame.group";
   var STORE_C4 = "qrGame.c4.clues";
   var STORE_C4_SOLVED = "qrGame.c4.solved";
-  var STORE_C5 = "qrGame.c5.frags";
+  var STORE_C5 = "qrGame.c5.opened";
+  var STORE_C4_WAIT = "qrGame.c4.waitUntil";
   var STORE_OPENED = "qrGame.opened";
   var TAP_NEED = 5;
 
@@ -54,15 +55,15 @@
     return list;
   }
 
-  function getFrags() {
+  function getC5Opened() {
     var list = loadJson(STORE_C5, []);
     return Array.isArray(list) ? list : [];
   }
 
-  function addFrag(index) {
-    var list = getFrags();
-    if (list.indexOf(index) === -1) {
-      list.push(index);
+  function addC5Opened(num) {
+    var list = getC5Opened();
+    if (list.indexOf(num) === -1) {
+      list.push(num);
       list.sort(function (a, b) { return a - b; });
       saveJson(STORE_C5, list);
     }
@@ -270,31 +271,9 @@
     });
   }
 
-  function fragSlotsHtml(got) {
-    var html = '<div class="frag-row">';
-    for (var i = 0; i < cfg.fragmentCount; i++) {
-      if (got.indexOf(i) !== -1) {
-        var text = deobfuscate(cfg.course5.fragmentPacks[i], "frag-" + i);
-        html += '<div class="frag-slot got">' + escapeHtml(text) + "</div>";
-      } else {
-        html += '<div class="frag-slot">?</div>';
-      }
-    }
-    html += "</div>";
-    return html;
-  }
-
   function renderHome(group) {
     var clues = getClues();
-    var frags = getFrags();
-    var c5done = frags.length >= cfg.fragmentCount;
-    var extra = "";
-    if (c5done) {
-      extra =
-        '<p class="complete-code">' +
-        escapeHtml(deobfuscate(cfg.course5.fullCodePacked, "full-code")) +
-        "</p>";
-    }
+    var opened = getC5Opened();
     render(
       headerHtml(group) +
       '<section class="card">' +
@@ -306,10 +285,9 @@
             escapeHtml(cfg.course4.progressLabel) + " " + clues.length + "/" + cfg.clueCount +
           "</div>" +
           '<div class="stat">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-            escapeHtml(cfg.course5.progressLabel) + " " + frags.length + "/" + cfg.fragmentCount +
+            escapeHtml(cfg.course5.progressLabel) + " " + opened.length + "/" + cfg.c5Count +
           "</div>" +
         "</div>" +
-        extra +
         pickLinkHtml() +
       "</section>"
     );
@@ -333,7 +311,7 @@
         '<p class="course-tag">' + escapeHtml(cfg.course4.courseLabel) + " · " +
           escapeHtml(cfg.course4.title) + "</p>" +
         '<p class="brother">' + escapeHtml(spot.n) + "</p>" +
-        '<p class="quote">“' + escapeHtml(spot.l) + "”</p>" +
+        '<p class="quote">' + escapeHtml(spot.l) + "</p>" +
         '<p class="progress">' + escapeHtml(cfg.course4.progressLabel) + " " +
           clues.length + "/" + cfg.clueCount + "</p>" +
         pickLinkHtml(cfg.ui.pickBack) +
@@ -385,78 +363,65 @@
     );
     var form = $("answer-form");
     if (!form) return;
+    var waitUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
+    if (waitUntil > Date.now()) {
+      form.hidden = true;
+      var waitMsg = $("answer-msg");
+      waitMsg.hidden = false;
+      waitMsg.className = "msg bad";
+      waitMsg.textContent = cfg.course4.fail;
+    }
     form.addEventListener("submit", function (ev) {
       ev.preventDefault();
       var input = $("sack-input");
       var msg = $("answer-msg");
+      var lockedUntil = parseInt(localStorage.getItem(STORE_C4_WAIT) || "0", 10);
+      if (lockedUntil > Date.now()) {
+        msg.hidden = false;
+        msg.className = "msg bad";
+        msg.textContent = cfg.course4.fail;
+        return;
+      }
       var ok = checkSack(input.value);
       msg.hidden = false;
       if (ok) {
         localStorage.setItem(STORE_C4_SOLVED, "1");
+        localStorage.removeItem(STORE_C4_WAIT);
         msg.className = "msg ok";
         msg.textContent = cfg.course4.success;
         form.hidden = true;
       } else {
+        localStorage.setItem(
+          STORE_C4_WAIT,
+          String(Date.now() + (cfg.course4.waitSeconds || 20) * 1000)
+        );
         msg.className = "msg bad";
         msg.textContent = cfg.course4.fail;
-        input.select();
+        form.hidden = true;
       }
     });
   }
 
-  function renderC5Fake(group) {
-    render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-          escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>" + escapeHtml(cfg.course5.fake) + "</h2>" +
-        pickLinkHtml(cfg.ui.pickBack) +
-      "</section>"
-    );
-  }
-
-  function renderC5Real(group, spot) {
-    var before = getFrags();
-    var already = before.indexOf(spot.i) !== -1;
-    var got = addFrag(spot.i);
-    if (got.length >= cfg.fragmentCount) {
-      renderC5Complete(group);
-      return;
+  function renderC5(group, spot) {
+    var opened = addC5Opened(spot.num);
+    var media = "";
+    if (spot.img) {
+      media = '<img class="qr-photo" src="' + escapeHtml(spot.img) + '" alt="">';
+    } else {
+      media = '<p class="quote">' + escapeHtml(spot.text) + "</p>";
     }
-    var fragText = spot.f;
     render(
       headerHtml(group) +
       '<section class="card">' +
         '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
           escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>" + escapeHtml(cfg.course5.realTitle) + "</h2>" +
-        '<p class="lead">' + escapeHtml(cfg.course5.fragmentLabel) + "</p>" +
-        '<p class="quote">' + escapeHtml(fragText) + "</p>" +
-        (already ? '<p class="lead">' + escapeHtml(cfg.course5.alreadyHave) + "</p>" : "") +
+        "<h2>QR " + escapeHtml(spot.num) + "</h2>" +
+        media +
+        '<p class="lead">' + escapeHtml(cfg.course5.judgeHint) + "</p>" +
+        '<p class="letter-label">' + escapeHtml(cfg.course5.letterLabel) + "</p>" +
+        '<p class="letter">' + escapeHtml(spot.letter) + "</p>" +
         '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
-          got.length + "/" + cfg.fragmentCount + "</p>" +
-        fragSlotsHtml(got) +
-        pickLinkHtml(cfg.ui.pickBack) +
-      "</section>"
-    );
-  }
-
-  function renderC5Complete(group) {
-    var got = getFrags();
-    render(
-      headerHtml(group) +
-      '<section class="card">' +
-        '<p class="course-tag">' + escapeHtml(cfg.course5.courseLabel) + " · " +
-          escapeHtml(cfg.course5.title) + "</p>" +
-        "<h2>" + escapeHtml(cfg.course5.completeTitle) + "</h2>" +
-        '<p class="complete-code">' +
-          escapeHtml(deobfuscate(cfg.course5.fullCodePacked, "full-code")) +
-        "</p>" +
-        '<p class="lead">' + escapeHtml(cfg.course5.completeHint) + "</p>" +
-        '<p class="progress">' + escapeHtml(cfg.course5.progressLabel) + " " +
-          got.length + "/" + cfg.fragmentCount + "</p>" +
-        fragSlotsHtml(got) +
+          opened.length + "/" + cfg.c5Count + "</p>" +
         pickLinkHtml(cfg.ui.pickBack) +
       "</section>"
     );
@@ -469,10 +434,6 @@
       return;
     }
     if (!slug) {
-      if (getFrags().length >= cfg.fragmentCount) {
-        renderC5Complete(group);
-        return;
-      }
       renderHome(group);
       return;
     }
@@ -494,12 +455,8 @@
       renderC4Answer(group);
       return;
     }
-    if (spot.k === "c5f") {
-      renderC5Fake(group);
-      return;
-    }
-    if (spot.k === "c5r") {
-      renderC5Real(group, spot);
+    if (spot.k === "c5") {
+      renderC5(group, spot);
       return;
     }
     renderUnknown(group);
@@ -544,6 +501,7 @@
     localStorage.removeItem(STORE_C4);
     localStorage.removeItem(STORE_C4_SOLVED);
     localStorage.removeItem(STORE_C5);
+    localStorage.removeItem(STORE_C4_WAIT);
     localStorage.removeItem(STORE_OPENED);
     closeReset();
     renderPickGroup(querySlug());

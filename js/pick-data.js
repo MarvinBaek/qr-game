@@ -3,94 +3,70 @@ window.PICK_DATA = {
   "c4clues": [
     {
       "n": 1,
-      "slug": "sc9crf2otqmlpu"
+      "slug": "bnsyi2dehpokqj"
     },
     {
       "n": 2,
-      "slug": "l3hxlu6c7n00cc"
+      "slug": "bu56l3rn0vsz6u"
     },
     {
       "n": 3,
-      "slug": "hleqo4z3o5wt8c"
+      "slug": "yqv9xcqw7ahvgd"
     },
     {
       "n": 4,
-      "slug": "grlxcttm02qtro"
-    },
-    {
-      "n": 5,
-      "slug": "3dw51xrj9y55g1"
-    },
-    {
-      "n": 6,
-      "slug": "mkcabjsuuebqlo"
+      "slug": "omr5wmguwdjhvy"
     }
   ],
   "c4answer": "9pmhzicv8sgyco",
   "c5": [
     {
       "n": 1,
-      "slug": "425d04sts0oas8"
+      "slug": "px4pzhtemw612j"
     },
     {
       "n": 2,
-      "slug": "65h5q7p4xpih3x"
+      "slug": "pamj0v3y07d0w0"
     },
     {
       "n": 3,
-      "slug": "xdadytohbbr9t0"
+      "slug": "d18j8u6tq1fgqt"
     },
     {
       "n": 4,
-      "slug": "e97lpeahct3ic2"
+      "slug": "v8dr1xq8n1bwsu"
     },
     {
       "n": 5,
-      "slug": "wljlcqcfln991m"
+      "slug": "7z0iahacna4mts"
     },
     {
       "n": 6,
-      "slug": "zfty2jjztpn6hc"
+      "slug": "7rhtst5gja3l12"
     },
     {
       "n": 7,
-      "slug": "q17cipjqtipkvq"
+      "slug": "vpb404dv6yddrg"
     },
     {
       "n": 8,
-      "slug": "s2y4ar67h7afnl"
+      "slug": "z45h4q46j7fbzu"
     },
     {
       "n": 9,
-      "slug": "mc9pvp9wnnqi2c"
+      "slug": "5ip39ibdb1vzho"
     },
     {
       "n": 10,
-      "slug": "q885socf59wapq"
+      "slug": "m0jcwd1ag02dv8"
     },
     {
       "n": 11,
-      "slug": "x6fjggek37xgok"
+      "slug": "eec3vuejapacuw"
     },
     {
       "n": 12,
-      "slug": "5f21jl60oi6kiz"
-    },
-    {
-      "n": 13,
-      "slug": "6iyb04bmxyjqzp"
-    },
-    {
-      "n": 14,
-      "slug": "90y0pmafdqgrna"
-    },
-    {
-      "n": 15,
-      "slug": "eau9w84elyjb90"
-    },
-    {
-      "n": 16,
-      "slug": "cf9bmuq52lx893"
+      "slug": "8g8dm1cfgjco8h"
     }
   ]
 };

@@ -9,51 +9,43 @@ window.STAFF_DATA = {
   },
   "staffPin": "271045",
   "answer": "6",
-  "fullCode": "에베소서 1장 7절",
+  "fullCode": "사랑의예수님",
   "fragments": [
-    "에베소서",
-    "1",
-    "장",
-    "7절"
+    "사",
+    "랑",
+    "의",
+    "예",
+    "수",
+    "님"
   ],
   "notes": {
-    "course4Lie": "납달리의 단서 '2번'은 거짓입니다. 화면에는 표시하지 않습니다.",
-    "course4Solve": "잇사갈 → 4·5·6, 시므온(짝수)·레위(4보다 큼) → 6번 자루. 정답 6.",
+    "course4Clues": "단서 4장: 홀수 아님 → 8번 아님 → 2번 아님 → 3의 배수. 정답 6번 자루. 오답이면 20초 대기.",
     "course4Next": "정답 화면에는 금고 비밀번호를 넣지 않습니다. 줄 세우기(나→바→라→마→가→다, 뒷면 3 7 4 1 2 6) 후 37+41+26=104.",
-    "course5Place": "코스 5 QR 16장은 겉모습이 같고, 아주 작은 관리 코드로만 구분합니다. 진짜 4장·가짜 12장.",
+    "course5Judge": "코스 5 QR 12장. 화면에는 문장 또는 사진과 글자만 보이고, 진짜·가짜는 학생이 본문 카드와 비교해 판단합니다. 진짜 번호는 1·3·4·7·9·12, 글자를 번호 순서대로 모으면 사랑의예수님.",
+    "course5Photo": "5번·10번은 사진만 보여 주고, 'AI 합성 사진' 표시는 화면에 넣지 않습니다.",
     "resetHow": "플레이 화면 맨 아래 작은 표시를 다섯 번 누르면 초기화 창이 열립니다.",
-    "pickHow": "QR을 아직 인쇄하지 않았으면 pick.html에서 번호로 같은 화면을 열 수 있습니다. 코스 5 번호와 진짜·가짜 대응은 아래 번호 고르기 표에 있습니다."
+    "pickHow": "QR을 아직 인쇄하지 않았으면 pick.html에서 번호로 같은 화면을 열 수 있습니다. 코스 5 번호는 문서의 QR 번호 1~12와 같습니다."
   },
   "clues": [
     {
-      "id": "reuben",
-      "name": "르우벤",
-      "line": "1번에 없어"
+      "id": "clue1",
+      "name": "단서 1",
+      "line": "은잔은 홀수 번호 자루에 없다"
     },
     {
-      "id": "simeon",
-      "name": "시므온",
-      "line": "짝수"
+      "id": "clue2",
+      "name": "단서 2",
+      "line": "8번 자루는 아니다"
     },
     {
-      "id": "levi",
-      "name": "레위",
-      "line": "4보다 커"
+      "id": "clue3",
+      "name": "단서 3",
+      "line": "2번 자루는 아니다"
     },
     {
-      "id": "judah",
-      "name": "유다",
-      "line": "8번에 없어"
-    },
-    {
-      "id": "issachar",
-      "name": "잇사갈",
-      "line": "3을 곱하면 10보다 크고 20보다 작아"
-    },
-    {
-      "id": "naphtali",
-      "name": "납달리",
-      "line": "2번"
+      "id": "clue4",
+      "name": "단서 4",
+      "line": "3의 배수 번호다"
     }
   ],
   "rows": [
@@ -68,50 +60,34 @@ window.STAFF_DATA = {
     {
       "admin": "4-1",
       "course": "코스 4",
-      "kind": "단서 · 르우벤",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=sc9crf2otqmlpu",
-      "detail": "르우벤: “1번에 없어”"
+      "kind": "단서 1",
+      "place": "D 구역 단서 봉투 또는 QR",
+      "url": "https://marvinbaek.github.io/qr-game/?q=bnsyi2dehpokqj",
+      "detail": "은잔은 홀수 번호 자루에 없다"
     },
     {
       "admin": "4-2",
       "course": "코스 4",
-      "kind": "단서 · 시므온",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=hleqo4z3o5wt8c",
-      "detail": "시므온: “짝수”"
+      "kind": "단서 2",
+      "place": "D 구역 단서 봉투 또는 QR",
+      "url": "https://marvinbaek.github.io/qr-game/?q=bu56l3rn0vsz6u",
+      "detail": "8번 자루는 아니다"
     },
     {
       "admin": "4-3",
       "course": "코스 4",
-      "kind": "단서 · 레위",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=mkcabjsuuebqlo",
-      "detail": "레위: “4보다 커”"
+      "kind": "단서 3",
+      "place": "D 구역 단서 봉투 또는 QR",
+      "url": "https://marvinbaek.github.io/qr-game/?q=yqv9xcqw7ahvgd",
+      "detail": "2번 자루는 아니다"
     },
     {
       "admin": "4-4",
       "course": "코스 4",
-      "kind": "단서 · 유다",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=l3hxlu6c7n00cc",
-      "detail": "유다: “8번에 없어”"
-    },
-    {
-      "admin": "4-5",
-      "course": "코스 4",
-      "kind": "단서 · 잇사갈",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=3dw51xrj9y55g1",
-      "detail": "잇사갈: “3을 곱하면 10보다 크고 20보다 작아”"
-    },
-    {
-      "admin": "4-6",
-      "course": "코스 4",
-      "kind": "단서 · 납달리",
-      "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
-      "url": "https://marvinbaek.github.io/qr-game/?q=grlxcttm02qtro",
-      "detail": "납달리: “2번”"
+      "kind": "단서 4",
+      "place": "D 구역 단서 봉투 또는 QR",
+      "url": "https://marvinbaek.github.io/qr-game/?q=omr5wmguwdjhvy",
+      "detail": "3의 배수 번호다"
     },
     {
       "admin": "4-답",
@@ -124,174 +100,128 @@ window.STAFF_DATA = {
     {
       "admin": "5-01",
       "course": "코스 5",
-      "kind": "가짜 1",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=s2y4ar67h7afnl",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 1 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=px4pzhtemw612j",
+      "detail": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다 · 글자 사 · 46:28"
     },
     {
       "admin": "5-02",
       "course": "코스 5",
-      "kind": "진짜 1 · 조각 3",
-      "place": "E 구역 벽면 (진짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=65h5q7p4xpih3x",
-      "detail": "조각: 장"
+      "kind": "QR 2 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=pamj0v3y07d0w0",
+      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목 · 46:29 · 수레를 타고 고센으로 올라가 맞음"
     },
     {
       "admin": "5-03",
       "course": "코스 5",
-      "kind": "가짜 2",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=6iyb04bmxyjqzp",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 3 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=d18j8u6tq1fgqt",
+      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑 · 46:29"
     },
     {
       "admin": "5-04",
       "course": "코스 5",
-      "kind": "진짜 2 · 조각 4",
-      "place": "E 구역 벽면 (진짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=zfty2jjztpn6hc",
-      "detail": "조각: 7절"
+      "kind": "QR 4 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=v8dr1xq8n1bwsu",
+      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의 · 46:34"
     },
     {
       "admin": "5-05",
       "course": "코스 5",
-      "kind": "가짜 3",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=wljlcqcfln991m",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 5 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7z0iahacna4mts",
+      "detail": "사진 · 글자 궁 · 47:27 · 고센 땅에 거함"
     },
     {
       "admin": "5-06",
       "course": "코스 5",
-      "kind": "가짜 4",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=xdadytohbbr9t0",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 6 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=7rhtst5gja3l12",
+      "detail": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다 · 글자 금 · 47:7 · 야곱이 바로에게 축복함"
     },
     {
       "admin": "5-07",
       "course": "코스 5",
-      "kind": "가짜 5",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=q17cipjqtipkvq",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 7 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=vpb404dv6yddrg",
+      "detail": "야곱은 바로를 축복했다 · 글자 예 · 47:7, 10"
     },
     {
       "admin": "5-08",
       "course": "코스 5",
-      "kind": "가짜 6",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=q885socf59wapq",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 8 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=z45h4q46j7fbzu",
+      "detail": "야곱은 바로에게 자기 나이를 100세라고 말했다 · 글자 백 · 47:9 · 130년이라고 말함"
     },
     {
       "admin": "5-09",
       "course": "코스 5",
-      "kind": "진짜 3 · 조각 2",
-      "place": "E 구역 벽면 (진짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=90y0pmafdqgrna",
-      "detail": "조각: 1"
+      "kind": "QR 9 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=5ip39ibdb1vzho",
+      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수 · 47:9"
     },
     {
       "admin": "5-10",
       "course": "코스 5",
-      "kind": "가짜 7",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=e97lpeahct3ic2",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 10 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=m0jcwd1ag02dv8",
+      "detail": "사진 · 글자 물 · 47:6 · 애굽 땅의 좋은 곳"
     },
     {
       "admin": "5-11",
       "course": "코스 5",
-      "kind": "가짜 8",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=425d04sts0oas8",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 11 · 가짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=eec3vuejapacuw",
+      "detail": "요셉은 형들에게 애굽 사람처럼 살라고 했다 · 글자 신 · 46:33~34 · 목자라고 말해 따로 살게 함"
     },
     {
       "admin": "5-12",
       "course": "코스 5",
-      "kind": "진짜 4 · 조각 1",
-      "place": "E 구역 벽면 (진짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=cf9bmuq52lx893",
-      "detail": "조각: 에베소서"
-    },
-    {
-      "admin": "5-13",
-      "course": "코스 5",
-      "kind": "가짜 9",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=x6fjggek37xgok",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
-    },
-    {
-      "admin": "5-14",
-      "course": "코스 5",
-      "kind": "가짜 10",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=eau9w84elyjb90",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
-    },
-    {
-      "admin": "5-15",
-      "course": "코스 5",
-      "kind": "가짜 11",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=mc9pvp9wnnqi2c",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
-    },
-    {
-      "admin": "5-16",
-      "course": "코스 5",
-      "kind": "가짜 12",
-      "place": "E 구역 벽면 (가짜)",
-      "url": "https://marvinbaek.github.io/qr-game/?q=5f21jl60oi6kiz",
-      "detail": "가짜예요! 다른 곳을 찾아보세요"
+      "kind": "QR 12 · 진짜",
+      "place": "E 구역 벽면",
+      "url": "https://marvinbaek.github.io/qr-game/?q=8g8dm1cfgjco8h",
+      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님 · 47:12"
     }
   ],
   "pickRows": [
     {
       "course": "코스 4",
       "number": "단서 1",
-      "kind": "단서 · 르우벤",
-      "detail": "르우벤: “1번에 없어”",
+      "kind": "단서 1",
+      "detail": "은잔은 홀수 번호 자루에 없다",
       "admin": "4-1"
     },
     {
       "course": "코스 4",
       "number": "단서 2",
-      "kind": "단서 · 유다",
-      "detail": "유다: “8번에 없어”",
-      "admin": "4-4"
-    },
-    {
-      "course": "코스 4",
-      "number": "단서 3",
-      "kind": "단서 · 시므온",
-      "detail": "시므온: “짝수”",
+      "kind": "단서 2",
+      "detail": "8번 자루는 아니다",
       "admin": "4-2"
     },
     {
       "course": "코스 4",
-      "number": "단서 4",
-      "kind": "단서 · 납달리",
-      "detail": "납달리: “2번”",
-      "admin": "4-6"
-    },
-    {
-      "course": "코스 4",
-      "number": "단서 5",
-      "kind": "단서 · 잇사갈",
-      "detail": "잇사갈: “3을 곱하면 10보다 크고 20보다 작아”",
-      "admin": "4-5"
-    },
-    {
-      "course": "코스 4",
-      "number": "단서 6",
-      "kind": "단서 · 레위",
-      "detail": "레위: “4보다 커”",
+      "number": "단서 3",
+      "kind": "단서 3",
+      "detail": "2번 자루는 아니다",
       "admin": "4-3"
+    },
+    {
+      "course": "코스 4",
+      "number": "단서 4",
+      "kind": "단서 4",
+      "detail": "3의 배수 번호다",
+      "admin": "4-4"
     },
     {
       "course": "코스 4",
@@ -303,113 +233,85 @@ window.STAFF_DATA = {
     {
       "course": "코스 5",
       "number": "1",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-11"
+      "kind": "진짜",
+      "detail": "야곱은 유다를 먼저 요셉에게 보내 고센으로 가는 길을 인도하게 했다 · 글자 사",
+      "admin": "5-01"
     },
     {
       "course": "코스 5",
       "number": "2",
-      "kind": "진짜 · 조각 3",
-      "detail": "조각: 장",
+      "kind": "가짜",
+      "detail": "요셉은 아버지가 왔다는 소식에도 나랏일이 바빠 궁에 머물렀다 · 글자 목",
       "admin": "5-02"
     },
     {
       "course": "코스 5",
       "number": "3",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-06"
+      "kind": "진짜",
+      "detail": "요셉은 아버지를 만나 목을 어긋맞춰 안고 한참 울었다 · 글자 랑",
+      "admin": "5-03"
     },
     {
       "course": "코스 5",
       "number": "4",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-10"
+      "kind": "진짜",
+      "detail": "애굽 사람은 목축하는 사람을 가증히 여겼다 · 글자 의",
+      "admin": "5-04"
     },
     {
       "course": "코스 5",
       "number": "5",
       "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "detail": "사진 · 글자 궁",
       "admin": "5-05"
     },
     {
       "course": "코스 5",
       "number": "6",
-      "kind": "진짜 · 조각 4",
-      "detail": "조각: 7절",
-      "admin": "5-04"
+      "kind": "가짜",
+      "detail": "야곱은 바로 앞에 엎드려 절하고 금을 바쳤다 · 글자 금",
+      "admin": "5-06"
     },
     {
       "course": "코스 5",
       "number": "7",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
+      "kind": "진짜",
+      "detail": "야곱은 바로를 축복했다 · 글자 예",
       "admin": "5-07"
     },
     {
       "course": "코스 5",
       "number": "8",
       "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-01"
+      "detail": "야곱은 바로에게 자기 나이를 100세라고 말했다 · 글자 백",
+      "admin": "5-08"
     },
     {
       "course": "코스 5",
       "number": "9",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-15"
+      "kind": "진짜",
+      "detail": "야곱이 말한 나그네 길의 세월은 130년이다 · 글자 수",
+      "admin": "5-09"
     },
     {
       "course": "코스 5",
       "number": "10",
       "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-08"
+      "detail": "사진 · 글자 물",
+      "admin": "5-10"
     },
     {
       "course": "코스 5",
       "number": "11",
       "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-13"
+      "detail": "요셉은 형들에게 애굽 사람처럼 살라고 했다 · 글자 신",
+      "admin": "5-11"
     },
     {
       "course": "코스 5",
       "number": "12",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-16"
-    },
-    {
-      "course": "코스 5",
-      "number": "13",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-03"
-    },
-    {
-      "course": "코스 5",
-      "number": "14",
-      "kind": "진짜 · 조각 2",
-      "detail": "조각: 1",
-      "admin": "5-09"
-    },
-    {
-      "course": "코스 5",
-      "number": "15",
-      "kind": "가짜",
-      "detail": "가짜예요! 다른 곳을 찾아보세요",
-      "admin": "5-14"
-    },
-    {
-      "course": "코스 5",
-      "number": "16",
-      "kind": "진짜 · 조각 1",
-      "detail": "조각: 에베소서",
+      "kind": "진짜",
+      "detail": "요셉이 아버지와 형들과 온 집 식구에게 식물을 주어 봉양했다 · 글자 님",
       "admin": "5-12"
     }
   ],

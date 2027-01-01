@@ -103,8 +103,7 @@ def join_url(base: str, slug: str | None) -> str:
 
 def ensure_slugs(game: dict, new_slugs: bool) -> dict:
     clues = game["course4"]["clues"]
-    fragments = game["course5"]["fragments"]
-    fake_count = int(game["course5"]["fakeCount"])
+    c5_items = game["course5"]["items"]
 
     stored = {}
     if SLUGS_PATH.exists() and not new_slugs:
@@ -165,32 +164,27 @@ def ensure_slugs(game: dict, new_slugs: bool) -> dict:
         c4_clues.append({"id": clue["id"], "slug": slug, "admin": admin})
 
     stored_c5 = stored.get("c5") if stored else None
-    c5_items_spec = []
-    for i, _frag in enumerate(fragments):
-        c5_items_spec.append({"role": "real", "fragmentIndex": i})
-    for i in range(fake_count):
-        c5_items_spec.append({"role": "fake", "fakeIndex": i})
-
     c5 = []
     reuse_c5 = (
         isinstance(stored_c5, list)
-        and len(stored_c5) == len(c5_items_spec)
+        and len(stored_c5) == len(c5_items)
         and not new_slugs
+        and all(stored_c5[i].get("n") == c5_items[i]["n"] and stored_c5[i].get("slug") for i in range(len(c5_items)))
     )
     if reuse_c5:
         for item in stored_c5:
             used.add(item["slug"])
         c5 = stored_c5
     else:
-        # Mix real/fake so print order does not reveal which are real.
-        order = list(range(len(c5_items_spec)))
-        rng = secrets.SystemRandom()
-        rng.shuffle(order)
-        for print_index, spec_index in enumerate(order):
-            spec = dict(c5_items_spec[spec_index])
-            spec["slug"] = random_slug(used)
-            spec["admin"] = f"5-{print_index + 1:02d}"
-            c5.append(spec)
+        for spec in c5_items:
+            c5.append(
+                {
+                    "n": spec["n"],
+                    "role": spec["role"],
+                    "slug": random_slug(used),
+                    "admin": f"5-{int(spec['n']):02d}",
+                }
+            )
 
     pick = ensure_pick(stored.get("pick") if stored else None, c4_clues, c4_answer, c5, new_slugs)
 
@@ -243,18 +237,13 @@ def ensure_pick(stored_pick, c4_clues, c4_answer, c5, new_slugs: bool) -> dict:
     if valid_stored(stored_pick):
         return stored_pick
 
-    rng = secrets.SystemRandom()
-    clue_ids = [item["id"] for item in c4_clues]
-    rng.shuffle(clue_ids)
-    c5_slugs = [item["slug"] for item in c5]
-    rng.shuffle(c5_slugs)
     return {
         "c4clues": [
-            {"n": i + 1, "id": clue_id, "slug": clue_by_id[clue_id]["slug"]}
-            for i, clue_id in enumerate(clue_ids)
+            {"n": i + 1, "id": item["id"], "slug": item["slug"]}
+            for i, item in enumerate(c4_clues)
         ],
         "c4answer": c4_answer,
-        "c5": [{"n": i + 1, "slug": slug} for i, slug in enumerate(c5_slugs)],
+        "c5": [{"n": item["n"], "slug": item["slug"]} for item in c5],
     }
 
 
@@ -282,13 +271,19 @@ def build_outputs(game: dict, slugs: dict) -> None:
             {"k": "c4c", "id": clue["id"], "n": clue["name"], "l": clue["line"]},
         )
 
-    fragments = game["course5"]["fragments"]
+    c5_by_n = {int(item["n"]): item for item in game["course5"]["items"]}
     for item in slugs["c5"]:
-        if item["role"] == "real":
-            idx = int(item["fragmentIndex"])
-            add_spot(item["slug"], {"k": "c5r", "i": idx, "f": fragments[idx]})
-        else:
-            add_spot(item["slug"], {"k": "c5f"})
+        spec = c5_by_n[int(item["n"])]
+        add_spot(
+            item["slug"],
+            {
+                "k": "c5",
+                "num": int(spec["n"]),
+                "letter": spec["letter"],
+                "text": spec.get("text") or "",
+                "img": spec.get("image") or "",
+            },
+        )
 
     answer = str(game["course4"]["answer"]).strip()
     pin = str(game["staffPin"]).strip()
@@ -302,7 +297,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
         "sackMin": int(game["course4"]["sackMin"]),
         "sackMax": int(game["course4"]["sackMax"]),
         "clueCount": len(game["course4"]["clues"]),
-        "fragmentCount": len(fragments),
+        "c5Count": len(game["course5"]["items"]),
         "event": game["event"],
         "ui": game["ui"],
         "course4": {
@@ -316,25 +311,16 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "answerSubmit": game["course4"]["answerSubmit"],
             "success": game["course4"]["success"],
             "fail": game["course4"]["fail"],
+            "waitSeconds": int(game["course4"].get("waitSeconds") or 20),
             "alreadySolved": game["course4"]["alreadySolved"],
         },
         "course5": {
             "courseLabel": game["course5"]["courseLabel"],
             "title": game["course5"]["title"],
             "intro": game["course5"]["intro"],
-            "fake": game["course5"]["fake"],
-            "realTitle": game["course5"]["realTitle"],
-            "fragmentLabel": game["course5"]["fragmentLabel"],
+            "judgeHint": game["course5"]["judgeHint"],
+            "letterLabel": game["course5"]["letterLabel"],
             "progressLabel": game["course5"]["progressLabel"],
-            "alreadyHave": game["course5"]["alreadyHave"],
-            "completeTitle": game["course5"]["completeTitle"],
-            "completeHint": game["course5"]["completeHint"],
-            "fullCodePacked": obfuscate(
-                game["course5"]["fullCode"], pepper, "full-code"
-            ),
-            "fragmentPacks": [
-                obfuscate(frag, pepper, f"frag-{i}") for i, frag in enumerate(fragments)
-            ],
         },
         "spots": spots,
         "pickPath": "pick.html",
@@ -376,7 +362,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
         print_qrs.append(
             {
                 "admin": item["admin"],
-                "course": "코스 5",
+                "course": f"코스 5 · {item['n']}",
                 "url": join_url(base, item["slug"]),
                 "slug": item["slug"],
             }
@@ -409,10 +395,10 @@ def build_outputs(game: dict, slugs: dict) -> None:
             {
                 "admin": item["admin"],
                 "course": "코스 4",
-                "kind": f"단서 · {clue['name']}",
-                "place": "D 구역, 숨겨 두거나 형제 카드와 함께",
+                "kind": clue["name"],
+                "place": "D 구역 단서 봉투 또는 QR",
                 "url": join_url(base, item["slug"]),
-                "detail": f"{clue['name']}: “{clue['line']}”",
+                "detail": clue["line"],
             }
         )
     staff_rows.append(
@@ -425,26 +411,19 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "detail": f"정답 {answer}번 자루. 성공 문구에 금고 번호를 넣지 않습니다.",
         }
     )
-    real_n = 0
-    fake_n = 0
     for item in slugs["c5"]:
-        if item["role"] == "real":
-            real_n += 1
-            idx = int(item["fragmentIndex"])
-            kind = f"진짜 {real_n} · 조각 {idx + 1}"
-            detail = f"조각: {fragments[idx]}"
-            place = "E 구역 벽면 (진짜)"
-        else:
-            fake_n += 1
-            kind = f"가짜 {fake_n}"
-            detail = game["course5"]["fake"]
-            place = "E 구역 벽면 (가짜)"
+        spec = c5_by_n[int(item["n"])]
+        kind = "진짜" if spec["role"] == "real" else "가짜"
+        shown = spec["text"] if spec.get("text") else "사진"
+        detail = f"{shown} · 글자 {spec['letter']} · {spec['verse']}"
+        if spec.get("why"):
+            detail += f" · {spec['why']}"
         staff_rows.append(
             {
                 "admin": item["admin"],
                 "course": "코스 5",
-                "kind": kind,
-                "place": place,
+                "kind": f"QR {spec['n']} · {kind}",
+                "place": "E 구역 벽면",
                 "url": join_url(base, item["slug"]),
                 "detail": detail,
             }
@@ -459,8 +438,8 @@ def build_outputs(game: dict, slugs: dict) -> None:
             {
                 "course": "코스 4",
                 "number": f"단서 {item['n']}",
-                "kind": f"단서 · {clue['name']}",
-                "detail": f"{clue['name']}: “{clue['line']}”",
+                "kind": clue["name"],
+                "detail": clue["line"],
                 "admin": slug_clue_by_id[item["id"]]["admin"],
             }
         )
@@ -476,19 +455,15 @@ def build_outputs(game: dict, slugs: dict) -> None:
     c5_by_slug = {item["slug"]: item for item in slugs["c5"]}
     for item in pick["c5"]:
         src = c5_by_slug[item["slug"]]
-        if src["role"] == "real":
-            idx = int(src["fragmentIndex"])
-            kind = f"진짜 · 조각 {idx + 1}"
-            detail = f"조각: {fragments[idx]}"
-        else:
-            kind = "가짜"
-            detail = game["course5"]["fake"]
+        spec = c5_by_n[int(src["n"])]
+        kind = "진짜" if spec["role"] == "real" else "가짜"
+        shown = spec["text"] if spec.get("text") else "사진"
         pick_rows.append(
             {
                 "course": "코스 5",
                 "number": str(item["n"]),
                 "kind": kind,
-                "detail": detail,
+                "detail": f"{shown} · 글자 {spec['letter']}",
                 "admin": src["admin"],
             }
         )
@@ -512,7 +487,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "staffPin": pin,
             "answer": answer,
             "fullCode": game["course5"]["fullCode"],
-            "fragments": fragments,
+            "fragments": [c5_by_n[n]["letter"] for n in sorted(c5_by_n) if c5_by_n[n]["role"] == "real"],
             "notes": game["staffNotes"],
             "clues": game["course4"]["clues"],
             "rows": staff_rows,
@@ -525,12 +500,18 @@ def build_outputs(game: dict, slugs: dict) -> None:
 
     card_c5 = []
     for item in slugs["c5"]:
-        if item["role"] == "real":
-            idx = int(item["fragmentIndex"])
-            back = f"진짜 · 조각 「{fragments[idx]}」"
-        else:
-            back = game["course5"]["fake"]
-        card_c5.append({"admin": item["admin"], "back": back})
+        spec = c5_by_n[int(item["n"])]
+        shown = spec["text"] if spec.get("text") else "사진 카드"
+        card_c5.append(
+            {
+                "admin": item["admin"],
+                "n": spec["n"],
+                "letter": spec["letter"],
+                "text": shown,
+                "image": spec.get("image") or "",
+                "role": "진짜" if spec["role"] == "real" else "가짜",
+            }
+        )
 
     write_js(
         CARDS_DATA_PATH,
@@ -540,9 +521,7 @@ def build_outputs(game: dict, slugs: dict) -> None:
             "course4": game["course4"],
             "course5": {
                 "title": game["course5"]["title"],
-                "fake": game["course5"]["fake"],
                 "fullCode": game["course5"]["fullCode"],
-                "fragments": fragments,
             },
             "c5cards": card_c5,
             "answer": answer,
@@ -567,8 +546,8 @@ def main() -> None:
     slugs = ensure_slugs(game, new_slugs=args.new_slugs)
     build_outputs(game, slugs)
 
-    c5_real = sum(1 for x in slugs["c5"] if x["role"] == "real")
-    c5_fake = sum(1 for x in slugs["c5"] if x["role"] == "fake")
+    c5_real = sum(1 for x in game["course5"]["items"] if x["role"] == "real")
+    c5_fake = sum(1 for x in game["course5"]["items"] if x["role"] == "fake")
     print("생성 완료")
     print(f"  시작 QR 1 + 코스4 {len(slugs['c4clues']) + 1} + 코스5 {len(slugs['c5'])} (진짜 {c5_real} · 가짜 {c5_fake})")
     print(f"  player: {PLAYER_CONFIG_PATH.relative_to(ROOT)}")
